@@ -1,0 +1,426 @@
+/* =========================================================================
+   Módulo: Cockpit Financeiro (css/cockpit.css)
+   - Card de destaque na Carteira: Renda Passiva Estimada (mensal / anual + posições)
+   - Editor rápido inline de quantidades e atalho para a aba Aporte
+   - Mantém Glassmorphism evoluído, Roboto Mono nos números e fluidez mobile
+   ========================================================================= */
+
+.cockpit-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.cockpit-card {
+  position: relative;
+  border-radius: var(--r-bento);
+  border: 1px solid var(--bento-outer-brd);
+  box-shadow: var(--bento-inner-ring), var(--bento-shadow);
+  background: var(--bento-bg);
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  transition:
+    transform .22s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .22s cubic-bezier(.22, 1, .36, 1),
+    border-color .18s ease;
+}
+
+/* Destaque sutil no card de Renda Passiva Estimada */
+.cockpit-card--income {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(16, 185, 129, .12), transparent 58%),
+    radial-gradient(90% 90% at 0% 100%, rgba(106, 31, 224, .09), transparent 55%),
+    var(--bento-bg);
+}
+
+[data-theme="dark"] .cockpit-card--income {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(52, 211, 153, .14), transparent 58%),
+    radial-gradient(90% 90% at 0% 100%, rgba(164, 124, 255, .12), transparent 55%),
+    var(--bento-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cockpit-card:hover {
+    border-color: var(--bento-outer-brd-hover);
+    box-shadow: var(--bento-inner-ring), var(--bento-shadow-hover);
+  }
+}
+
+/* =========================================================================
+   Cabeçalho do Card do Cockpit
+   ========================================================================= */
+.cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.cp-title-group {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-tool--accent {
+  color: var(--violet);
+  border-color: color-mix(in srgb, var(--violet) 32%, var(--bento-outer-brd));
+  background: var(--violet-soft);
+}
+
+.btn-tool--accent svg {
+  flex: none;
+  transition: transform .18s ease;
+}
+
+.btn-tool--accent:hover {
+  color: var(--violet);
+  border-color: var(--violet);
+  background: color-mix(in srgb, var(--violet) 22%, transparent);
+}
+
+.btn-tool--accent:hover svg {
+  transform: translateX(2px);
+}
+
+.cp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cp-eyebrow .cp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gain);
+  box-shadow: 0 0 8px var(--gain);
+}
+
+.cp-title {
+  margin: 0;
+  font: 800 1.38rem/1.08 var(--f-cond);
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+
+/* =========================================================================
+   Renda Passiva Estimada
+   ========================================================================= */
+.inc-body {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.inc-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .inc-main {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px 24px;
+  }
+}
+
+.inc-hero-val {
+  display: grid;
+  gap: 3px;
+}
+
+.inc-hero-lbl {
+  font-size: .74rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
+
+.inc-monthly {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.inc-monthly strong {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(1.65rem, 4.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  color: var(--gain);
+}
+
+.inc-monthly span {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.inc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--sunk);
+  border: 1px solid var(--line-2);
+}
+
+@media (max-width: 479px) {
+  .cockpit-card {
+    padding: 15px 15px;
+  }
+  .cp-actions {
+    width: 100%;
+  }
+  .cp-actions .btn-tool {
+    flex: 1;
+    justify-content: center;
+  }
+  .inc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inc-stats .inc-stat:last-child {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-2);
+  }
+}
+
+.inc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inc-stat small {
+  font-size: .7rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  color: var(--ink-3);
+}
+
+.inc-stat b {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inc-stat b.gain {
+  color: var(--gain);
+}
+
+/* Barra de composição Ações vs FIIs na renda passiva */
+.inc-split-wrap {
+  display: grid;
+  gap: 6px;
+}
+
+.inc-split-bar {
+  display: flex;
+  gap: 2px;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line-2);
+}
+
+.inc-split-bar i {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  transition: flex-basis .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.inc-split-bar .s-acoes { background: var(--c-acoes); }
+.inc-split-bar .s-fiis { background: var(--c-fiis); }
+
+.inc-split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font-size: .78rem;
+  color: var(--ink-2);
+}
+
+.inc-split-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inc-method-note {
+  margin: 2px 0 0;
+  font-size: .75rem;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+.inc-empty-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sunk);
+  border: 1px dashed var(--line);
+  font-size: .84rem;
+  color: var(--ink-2);
+}
+
+/* Editor rápido inline de quantidades da carteira */
+.pos-drawer {
+  border-top: 1px solid var(--line-2);
+  padding-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.pos-drawer-note {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--ink-3);
+}
+
+.pos-group {
+  display: grid;
+  gap: 8px;
+}
+
+.pos-group-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
+
+.pos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .pos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pos-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 11px;
+  background: var(--sunk);
+  border: 1px solid var(--line-2);
+  min-width: 0;
+}
+
+.pos-item-tk {
+  font: 700 1.02rem/1 var(--f-cond);
+  letter-spacing: .02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-item input {
+  width: 68px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid var(--glass-brd);
+  background: var(--glass-strong);
+  text-align: right;
+  font-family: var(--f-mono);
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pos-item input:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 2px var(--violet-soft);
+}
+
+/* Badge discreto de quantidade no card Bento e bloco de posição no Editor */
+.bc-qty-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  color: var(--violet);
+  font-family: var(--f-mono);
+  font-size: .7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.ed-pos-box {
+  margin: 0 18px;
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--line-2);
+}
+
+.ed-pos-box .lg {
+  min-height: 40px;
+  padding: 2px 0;
+  border-bottom: 0;
+}
+
+.ed-pos-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: .78rem;
+  color: var(--ink-3);
+}
+
+.ed-pos-summary b {
+  font-family: var(--f-mono);
+  color: var(--ink);
+}

@@ -1,0 +1,1520 @@
+/* =========================================================================
+   Fase 2: UI/UX, Agrupamento por Categoria, Bento Grid, Evolução do
+   Glassmorphism e Tipografia de Dados Monoespaçada (css/bento.css)
+   Revisado para alinhamento rigoroso em Desktop (1000px+), Tablet e Mobile (360px+)
+   ========================================================================= */
+
+:root {
+  /* Fonte monoespaçada exclusiva para valores numéricos */
+  --f-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Evolução do Glassmorphism (Borda interna branca de 1px com 14% de opacidade) */
+  --bento-inner-ring: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  --bento-outer-brd: rgba(70, 50, 140, .12);
+  --bento-outer-brd-hover: rgba(106, 31, 224, .30);
+  --bento-bg: linear-gradient(155deg, rgba(255, 255, 255, .84) 0%, rgba(255, 255, 255, .68) 100%);
+  --bento-bg-hover: linear-gradient(155deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .80) 100%);
+  --bento-shadow:
+    0 2px 6px rgba(40, 24, 96, .05),
+    0 12px 26px -12px rgba(40, 24, 96, .15);
+  --bento-shadow-hover:
+    0 8px 18px -6px rgba(40, 24, 96, .10),
+    0 22px 42px -12px rgba(40, 24, 96, .24);
+  --r-bento: 20px;
+
+  /* Paleta semântica das Teses (Modo Claro) */
+  --tese-dividendos: #067647;
+  --tese-valor: #9A6400;
+  --tese-crescimento: #6A1FE0;
+  --tese-papel: #0E7490;
+  --tese-tijolo: #B45309;
+  --tese-fof: #B83280;
+  --thesis-badge-bg: rgba(255, 255, 255, .64);
+  --thesis-badge-brd: rgba(70, 50, 140, .14);
+}
+
+[data-theme="dark"] {
+  --bento-inner-ring: inset 0 0 0 1px rgba(255, 255, 255, .13);
+  --bento-outer-brd: rgba(255, 255, 255, .09);
+  --bento-outer-brd-hover: rgba(164, 124, 255, .38);
+  --bento-bg: linear-gradient(155deg, rgba(42, 37, 59, .72) 0%, rgba(28, 24, 41, .60) 100%);
+  --bento-bg-hover: linear-gradient(155deg, rgba(50, 44, 70, .84) 0%, rgba(33, 29, 48, .72) 100%);
+  --bento-shadow:
+    0 2px 8px rgba(0, 0, 0, .28),
+    0 14px 30px -12px rgba(0, 0, 0, .54);
+  --bento-shadow-hover:
+    0 10px 22px -6px rgba(0, 0, 0, .42),
+    0 26px 48px -12px rgba(0, 0, 0, .74);
+
+  /* Paleta semântica das Teses (Modo Escuro) */
+  --tese-dividendos: #34D399;
+  --tese-valor: #FFC23D;
+  --tese-crescimento: #B794FF;
+  --tese-papel: #38BDF8;
+  --tese-tijolo: #FBBF24;
+  --tese-fof: #F472B6;
+  --thesis-badge-bg: rgba(255, 255, 255, .08);
+  --thesis-badge-brd: rgba(255, 255, 255, .14);
+}
+
+/* =========================================================================
+   1. Tipografia de Dados: Roboto Mono exclusivamente para valores numéricos
+   ========================================================================= */
+.mono,
+.bc-val,
+.bc-margin:not(.is-empty),
+.cat-count,
+.kpi-num,
+.field input:not([data-clsname]),
+.amount input,
+#editor .lg.out .val:not(:has(.na-pill)),
+#editor .lg.total .val,
+#editor .lg.verdict .val,
+#editor .ed-facts div b,
+#editor .graham-preview:not(:has(.na-pill)),
+.res-ap,
+.res-pc b,
+.al-val,
+.al-meta span,
+.al-total b,
+.reb-foot b,
+#simBig,
+.sim-stat .v,
+.sim-tbl td:not(:first-child),
+.sim-tip .r b,
+.sim-chart .sim-ax text {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -.025em;
+}
+
+#simBig small {
+  font-family: var(--f-cond);
+  letter-spacing: 0;
+}
+
+/* Harmonização óptica de tamanhos para Roboto Mono em todos os módulos */
+.field input:not([data-clsname]) {
+  font-size: .92rem;
+  font-weight: 600;
+  padding: 0 9px;
+}
+
+#editor {
+  --field-w: 10rem;
+  --field-h: 38px;
+  --unit-w: 3.25rem;
+}
+
+#editor .ledger {
+  --field-w: 10rem;
+  --field-h: 38px;
+}
+
+#editor .lg.total .val,
+#editor .lg.verdict .val {
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+#editor .lg.verdict {
+  padding-top: 6px;
+  align-items: start;
+}
+
+#editor .lg.verdict .lg-label {
+  padding-top: 2px;
+}
+
+@media (min-width: 1000px) {
+  #editor .lg.total .val,
+  #editor .lg.verdict .val {
+    font-size: 1.48rem;
+  }
+}
+
+/* Campos com espaço confortável para máscara BRL em Aporte e Simulador */
+.reb {
+  gap: 18px;
+}
+@media (min-width: 1000px) {
+  .reb {
+    grid-template-columns: 404px minmax(0, 1fr);
+  }
+}
+.cls-head,
+.cls-row {
+  grid-template-columns: minmax(0, 1fr) 9.4rem 5.8rem;
+}
+@media (max-width: 500px) {
+  .cls-head { display: none; }
+  .cls-row {
+    grid-template-columns: minmax(0, 1fr) 5.8rem;
+    grid-template-areas: "nm nm" "cur tg";
+    row-gap: 6px;
+  }
+  .cls-row > .cls-name { grid-area: nm; }
+  .cls-row > .field:nth-of-type(2) { grid-area: cur; }
+  .cls-row > .field:nth-of-type(3) { grid-area: tg; }
+}
+
+.sim {
+  --field-w: 11.2rem;
+  --unit-w: 3.5rem;
+}
+@media (max-width: 480px) {
+  .sim {
+    --field-w: 10.2rem;
+    --unit-w: 3.35rem;
+  }
+}
+
+#simBig {
+  font-size: clamp(2rem, 6.8vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.04;
+}
+.sim-stat .v {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.al-total b {
+  font-size: 1.24rem;
+  font-weight: 700;
+}
+.res-ap {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.amount input {
+  font-size: clamp(2rem, 7.5vw, 3.1rem);
+  font-weight: 700;
+}
+
+/* =========================================================================
+   2. Superfícies Bento & Evolução do Layered Glassmorphism
+   ========================================================================= */
+.bento-card,
+.bento-kpi,
+.panel,
+.bento-alloc-card {
+  border-radius: var(--r-bento);
+  border: 1px solid var(--bento-outer-brd);
+  box-shadow: var(--bento-inner-ring), var(--bento-shadow);
+}
+
+/* Editor no desktop recebe borda Bento; no mobile preserva bottom-sheet encostado na base */
+@media (min-width: 1000px) {
+  .editor {
+    border-radius: var(--r-bento);
+    border: 1px solid var(--bento-outer-brd);
+    box-shadow: var(--bento-inner-ring), var(--bento-shadow);
+  }
+  #editor .ed-head {
+    border-radius: var(--r-bento) var(--r-bento) 0 0;
+  }
+}
+
+@media (max-width: 999px) {
+  .editor {
+    border-radius: var(--r-bento) var(--r-bento) 0 0;
+    border: 1px solid var(--bento-outer-brd);
+    border-bottom: 0;
+    box-shadow: var(--bento-inner-ring), var(--shadow-pop);
+  }
+  #editor .ed-head {
+    border-radius: var(--r-bento) var(--r-bento) 0 0;
+  }
+}
+
+.bento-card,
+.bento-kpi,
+.bento-alloc-card {
+  background: var(--bento-bg);
+  transition:
+    transform .22s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .22s cubic-bezier(.22, 1, .36, 1),
+    border-color .18s ease,
+    background .18s ease;
+}
+
+/* Hover com leve elevação e expansão de sombra (desktop / ponteiro preciso) */
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover,
+  .bento-kpi:hover,
+  .bento-alloc-card:hover {
+    transform: translateY(-3px);
+    background: var(--bento-bg-hover);
+    border-color: var(--bento-outer-brd-hover);
+    box-shadow: var(--bento-inner-ring), var(--bento-shadow-hover);
+  }
+
+  .bento-card[aria-current="true"]:hover {
+    border-color: var(--violet);
+    box-shadow:
+      var(--bento-inner-ring),
+      0 0 0 2px color-mix(in srgb, var(--violet) 32%, transparent),
+      var(--bento-shadow-hover);
+  }
+
+  .panel:hover {
+    box-shadow: var(--bento-inner-ring), var(--bento-shadow-hover);
+  }
+}
+
+/* =========================================================================
+   3. Cabeçalho Bento da Carteira (Hero + KPIs) & Barra de Filtros
+   ========================================================================= */
+.board-col {
+  gap: 14px;
+}
+
+#hero.hero {
+  padding: 2px 0 0;
+}
+
+/* Reseta herança de max-width: 17ch do hero antigo para o título fluir limpo */
+#hero .bento-hero-top h1 {
+  margin: 0;
+  max-width: none;
+  font: 800 clamp(1.55rem, 3.8vw, 2.3rem)/1.04 var(--f-cond);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+
+#hero .bento-hero-top p {
+  margin: 4px 0 0;
+  max-width: none;
+  color: var(--ink-2);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+
+.bento-hero {
+  display: grid;
+  gap: 11px;
+}
+
+.bento-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Mobile (< 640px): 3º KPI ocupa linha inteira para grid 2+1 perfeitamente simétrico */
+@media (max-width: 639px) {
+  .bento-kpis .bento-kpi:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 640px) {
+  .bento-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.bento-kpi {
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bento-kpi .kpi-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .78rem;
+  font-weight: 650;
+  color: var(--ink-3);
+  line-height: 1.2;
+}
+
+.bento-kpi .kpi-num {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.bento-kpi .kpi-sub {
+  font-size: .78rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Palco #board sem caixa envoltória antiga */
+#board.board {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+  display: grid;
+  gap: 22px;
+}
+
+/* Barra de filtros e controles com altura uniforme (36px) */
+.bento-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+}
+
+.bento-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.bento-filters .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: .84rem;
+}
+
+.bento-tools-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--bento-outer-brd);
+  background: var(--sunk);
+  color: var(--ink-2);
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+
+.btn-tool:hover {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--glass-strong);
+}
+
+.btn-tool[aria-pressed="true"] {
+  color: var(--violet);
+  border-color: var(--violet);
+  background: var(--violet-soft);
+}
+
+@media (max-width: 639px) {
+  .bento-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .bento-tools-right {
+    justify-content: space-between;
+  }
+}
+
+/* =========================================================================
+   4. Agrupamento por Categorias ("Ações" e "Fundos Imobiliários (FIIs)")
+   ========================================================================= */
+.cat-section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.cat-heading {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cat-title-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.cat-pill-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  background: var(--cat-color, var(--violet));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cat-color, var(--violet)) 20%, transparent);
+  flex: none;
+}
+
+.cat-title {
+  margin: 0;
+  font: 800 1.48rem/1.05 var(--f-cond);
+  letter-spacing: .01em;
+}
+
+.cat-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sunk);
+  border: 1px solid var(--bento-outer-brd);
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.cat-meta {
+  font-size: .8rem;
+  color: var(--ink-3);
+  padding-left: 20px;
+}
+
+.cat-actions {
+  flex: none;
+}
+
+.btn-add-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--bento-outer-brd);
+  background: var(--sunk);
+  box-shadow: var(--bento-inner-ring);
+  color: var(--violet);
+  font-size: .84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color .16s, border-color .16s;
+}
+
+.btn-add-card:hover {
+  background: var(--violet-soft);
+  border-color: var(--violet);
+}
+
+@media (max-width: 520px) {
+  .cat-header {
+    align-items: flex-start;
+  }
+  .cat-title {
+    font-size: 1.35rem;
+  }
+  .cat-meta {
+    padding-left: 0;
+  }
+  .btn-add-card {
+    padding: 0 11px;
+    font-size: .8rem;
+  }
+}
+
+/* =========================================================================
+   5. Bento Grid & Cards Modulares de Ativos (Zero Overflow em Desktop e Mobile)
+   ========================================================================= */
+.bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 2 colunas confortáveis em tablets e desktop junto ao editor lateral (~390px por card) */
+@media (min-width: 600px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.bento-card {
+  position: relative;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  min-width: 0;
+  user-select: none;
+}
+
+.bento-card:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* Estado selecionado no Editor */
+.bento-card[aria-current="true"] {
+  border-color: var(--violet);
+  box-shadow:
+    var(--bento-inner-ring),
+    0 0 0 2px color-mix(in srgb, var(--violet) 32%, transparent),
+    var(--bento-shadow);
+}
+
+@media (max-width: 999px) {
+  body:not(.locked) .bento-card[aria-current="true"] {
+    border-color: var(--bento-outer-brd);
+    box-shadow: var(--bento-inner-ring), var(--bento-shadow);
+  }
+}
+
+/* Estado marcado na Seleção Múltipla */
+.bento-card[aria-checked="true"] {
+  border-color: var(--violet);
+  background: linear-gradient(155deg, var(--violet-soft), transparent 90%), var(--bento-bg);
+}
+
+.bc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bc-id {
+  min-width: 0;
+  flex: 1;
+}
+
+.bc-ticker {
+  display: block;
+  font: 800 1.48rem/1 var(--f-cond);
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+
+.bc-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: .78rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-sub .mono {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+/* Checkbox de seleção múltipla no card Bento */
+.bc-pick {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--ink-3);
+  background: var(--sunk);
+  display: grid;
+  place-items: center;
+  color: var(--on-violet);
+  flex: none;
+  transition: background-color .15s, border-color .15s;
+}
+.bc-pick svg { opacity: 0; transition: opacity .12s; }
+.bento-card[aria-checked="true"] .bc-pick {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+.bento-card[aria-checked="true"] .bc-pick svg { opacity: 1; }
+
+/* Bloco central de preços: 2 colunas simétricas (Cotação | Preço-Teto) — nunca estoura */
+.bc-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--sunk);
+  border: 1px solid var(--line-2);
+}
+
+.bc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.bc-stat:last-child {
+  padding-left: 12px;
+  border-left: 1px solid var(--line-2);
+}
+
+.bc-lbl {
+  font-size: .7rem;
+  font-weight: 650;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.bc-val {
+  font-size: .96rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-val.teto-val {
+  color: var(--amber-ink);
+  font-weight: 700;
+}
+
+/* Rodapé do card: linha de Margem + Régua visual contida (zero vazamento nas bordas) */
+.bc-foot {
+  display: grid;
+  gap: 6px;
+}
+
+.bc-margin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bc-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+
+.bc-foot-right .status-badge {
+  padding: 2px 7px 2px 6px;
+  font-size: .64rem;
+}
+
+.bc-ratio {
+  font-size: .76rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.bc-ratio .mono {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.bc-margin {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.bc-margin.gain { color: var(--gain); }
+.bc-margin.loss { color: var(--loss); }
+.bc-margin.is-empty {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.bc-ruler {
+  padding: 0 6px;
+}
+
+.bc-ruler-track {
+  position: relative;
+  height: 14px;
+}
+
+.bc-ruler-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--line-2);
+  border-radius: 3px;
+}
+
+.bc-ruler-track .r-gap {
+  height: 6px;
+  margin-top: -3px;
+}
+
+.bc-ruler-track .r-teto {
+  top: 1px;
+  bottom: 1px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.bc-ruler-track .r-dot {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  box-shadow: 0 0 0 2.5px var(--ring);
+}
+
+/* Card vazio de seção */
+.bento-empty {
+  padding: 20px;
+  border-radius: var(--r-bento);
+  border: 1px dashed var(--line);
+  background: var(--sunk);
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.bento-empty p {
+  margin: 0;
+  font-size: .9rem;
+}
+
+/* =========================================================================
+   6. Aba Aporte Unificada: Presets, Sincronização e Bento Grid de Compras
+   ========================================================================= */
+.aporte-amount-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 20px;
+  margin-top: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.aporte-amount-row .amount {
+  margin-top: 0;
+  flex: 1 1 260px;
+  min-width: 0;
+  width: 100%;
+}
+
+.aporte-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.aporte-presets .chip {
+  min-height: 34px;
+  padding: 0 11px;
+  font-family: var(--f-mono);
+  font-size: .8rem;
+}
+
+.cls-sync-tag {
+  display: block;
+  margin-top: 2px;
+  font-size: .7rem !important;
+  font-weight: 650 !important;
+  color: var(--violet) !important;
+  letter-spacing: .01em;
+}
+
+.chip-portfolio {
+  color: var(--violet);
+  border-color: color-mix(in srgb, var(--violet) 38%, var(--glass-brd));
+  background: var(--violet-soft);
+}
+
+.chip-portfolio:hover {
+  background: var(--violet);
+  color: var(--on-violet);
+  border-color: var(--violet);
+}
+
+.alloc {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  overflow: visible;
+}
+
+.bento-alloc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (min-width: 560px) {
+  .bento-alloc-grid {
+    grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  }
+}
+
+.bento-alloc-card {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bac-bar {
+  height: 6px;
+  width: 100%;
+  background: var(--line-2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bac-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--gain));
+  border-radius: 6px;
+}
+
+.bac-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bac-id {
+  min-width: 0;
+}
+
+.bac-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bac-rank {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--violet-soft);
+  color: var(--violet);
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.bac-head b {
+  font: 800 1.35rem/1 var(--f-cond);
+}
+
+.bac-head small {
+  display: block;
+  margin-top: 3px;
+  font-size: .78rem;
+  color: var(--ink-3);
+}
+
+.bac-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-2);
+  min-width: 0;
+}
+
+.bac-qty {
+  font-size: .8rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.bac-val {
+  font-size: .98rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.bac-extra-inc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-2);
+  font-size: .75rem;
+  color: var(--gain);
+  min-width: 0;
+}
+
+.alloc .al-total {
+  border-radius: var(--r-bento);
+  border: 1px solid var(--bento-outer-brd);
+  border-top: 1px solid var(--bento-outer-brd);
+  box-shadow: var(--bento-inner-ring), var(--bento-shadow);
+  background: var(--bento-bg);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.al-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: baseline;
+}
+
+.al-metrics b.gain {
+  color: var(--gain);
+}
+
+.al-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.al-actions .btn-ghost {
+  margin-left: 0;
+  min-height: 38px;
+}
+
+.btn-apply-pos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: .86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+.btn-apply-pos:hover {
+  opacity: .9;
+}
+
+@media (max-width: 560px) {
+  .aporte-amount-row .amount {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .aporte-presets {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .aporte-presets .chip {
+    padding: 0 4px;
+    justify-content: center;
+    font-size: .72rem;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .al-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .al-actions .btn-ghost,
+  .al-actions .btn-apply-pos {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .aporte .panel {
+    padding: 14px 13px 12px;
+  }
+}
+
+/* =========================================================================
+   7. Sistema de Classificação por Tese (Badges Glassmórficas & Hero Metric)
+   ========================================================================= */
+
+/* --- 7.1 Seletor de Tese no Editor / Modal de Adicionar Ativo --- */
+.ed-thesis {
+  padding: 10px 18px 12px;
+  border-bottom: 1px solid var(--line-2);
+  display: grid;
+  gap: 8px;
+}
+
+.ed-thesis-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ed-thesis-lbl {
+  font-size: .74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  flex: none;
+}
+
+.ed-thesis-hint {
+  font-size: .74rem;
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thesis-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.thesis-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--bento-outer-brd);
+  background: var(--sunk);
+  color: var(--ink-2);
+  font-size: .8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .18s ease, transform .14s ease;
+}
+
+.thesis-pill:hover {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--glass-strong);
+}
+
+.thesis-pill .tp-ico {
+  font-size: .82rem;
+  line-height: 1;
+}
+
+.thesis-pill--dividendos  { --tp-c: var(--tese-dividendos); }
+.thesis-pill--valor       { --tp-c: var(--tese-valor); }
+.thesis-pill--crescimento { --tp-c: var(--tese-crescimento); }
+.thesis-pill--papel       { --tp-c: var(--tese-papel); }
+.thesis-pill--tijolo      { --tp-c: var(--tese-tijolo); }
+.thesis-pill--fof         { --tp-c: var(--tese-fof); }
+
+.thesis-pill[aria-pressed="true"] {
+  color: var(--tp-c);
+  border-color: color-mix(in srgb, var(--tp-c) 52%, transparent);
+  background: color-mix(in srgb, var(--tp-c) 15%, var(--sunk));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    0 0 14px -4px color-mix(in srgb, var(--tp-c) 45%, transparent);
+}
+
+/* --- 7.2 Badge Glassmórfica Translúcida no canto superior direito do Card --- */
+.thesis-badge {
+  --tb-c: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tb-c) 14%, var(--thesis-badge-bg));
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    0 1px 4px rgba(0, 0, 0, .06);
+  color: var(--ink);
+  font: 700 .67rem/1.2 var(--f-text);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:root .thesis-badge {
+  border-color: color-mix(in srgb, var(--tb-c) 24%, var(--thesis-badge-brd));
+}
+
+[data-theme="dark"] .thesis-badge {
+  border-color: rgba(255, 255, 255, .12);
+  color: #F6F4FF;
+}
+
+.thesis-badge .tb-ico {
+  color: var(--tb-c);
+  font-size: .74rem;
+  line-height: 1;
+}
+
+.thesis-badge--dividendos  { --tb-c: var(--tese-dividendos); }
+.thesis-badge--valor       { --tb-c: var(--tese-valor); }
+.thesis-badge--crescimento { --tb-c: var(--tese-crescimento); }
+.thesis-badge--papel       { --tb-c: var(--tese-papel); }
+.thesis-badge--tijolo      { --tb-c: var(--tese-tijolo); }
+.thesis-badge--fof         { --tb-c: var(--tese-fof); }
+
+/* --- 7.3 Bloco Central Reativo: Hero Metric + Métricas Secundárias (opacity: 0.5) --- */
+.bc-valuation {
+  --hero-accent: var(--amber-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 110% at 0% 0%, color-mix(in srgb, var(--hero-accent) 13%, transparent), transparent 62%),
+    var(--sunk);
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    0 0 20px -12px color-mix(in srgb, var(--hero-accent) 45%, transparent);
+  min-width: 0;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+:root .bc-valuation {
+  border-color: color-mix(in srgb, var(--hero-accent) 18%, var(--line-2));
+}
+
+[data-theme="dark"] .bc-valuation {
+  border-color: rgba(255, 255, 255, .10);
+}
+
+.bc-hero--dividendos  { --hero-accent: var(--tese-dividendos); }
+.bc-hero--valor       { --hero-accent: var(--tese-valor); }
+.bc-hero--crescimento { --hero-accent: var(--tese-crescimento); }
+.bc-hero--papel       { --hero-accent: var(--tese-papel); }
+.bc-hero--tijolo      { --hero-accent: var(--tese-tijolo); }
+.bc-hero--fof         { --hero-accent: var(--tese-fof); }
+
+.bc-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bc-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.bc-hero-lbl {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  color: color-mix(in srgb, var(--hero-accent) 82%, var(--ink-2));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-hero-val-wrap {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-width: 0;
+}
+
+.bc-hero-val {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--hero-accent);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--hero-accent) 30%, transparent);
+  white-space: nowrap;
+}
+
+.bc-hero-delta {
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.bc-hero-delta.gain { color: var(--gain); }
+.bc-hero-delta.loss { color: var(--loss); }
+
+.bc-hero-note {
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.bc-na {
+  font-family: var(--f-text);
+  font-size: .82em;
+  font-weight: 700;
+  opacity: .6;
+}
+
+.bc-quote-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+  padding-left: 10px;
+  border-left: 1px solid var(--line-2);
+}
+
+.bc-quote-col .bc-val {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Linha secundária ofuscada (opacity: 0.5) para fórmulas menos relevantes na tese */
+.bc-sec-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  opacity: .5;
+  transition: opacity .18s ease;
+  min-width: 0;
+}
+
+:root .bc-sec-metrics {
+  border-top-color: var(--line-2);
+}
+
+.bento-card:hover .bc-sec-metrics,
+.bento-card:focus-visible .bc-sec-metrics {
+  opacity: .76;
+}
+
+.bc-sec-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: .73rem;
+  color: var(--ink-2);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-sec-lbl {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.bc-sec-val {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* --- 7.4 Chips PEG Ratio & Alerta Visual P/VP > 1,05x (FIIs de Papel) --- */
+.bc-peg-chip,
+.peg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 .66rem/1.25 var(--f-text);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.bc-peg-chip--undervalued,
+.peg-tag--undervalued {
+  background: var(--badge-buy-bg);
+  border-color: var(--badge-buy-brd);
+  color: var(--badge-buy-ink);
+}
+
+.bc-peg-chip--fair,
+.peg-tag--fair {
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  border-color: color-mix(in srgb, var(--amber) 36%, transparent);
+  color: var(--amber-ink);
+}
+
+.bc-peg-chip--expensive,
+.peg-tag--expensive {
+  background: var(--badge-wait-bg);
+  border-color: var(--badge-wait-brd);
+  color: var(--badge-wait-ink);
+}
+
+.bc-pvp-ok {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font: 700 .67rem/1.25 var(--f-mono);
+  background: var(--badge-buy-bg);
+  border: 1px solid var(--badge-buy-brd);
+  color: var(--badge-buy-ink);
+  white-space: nowrap;
+}
+
+.bc-pvp-alert {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 700 .68rem/1.25 var(--f-text);
+  background: var(--badge-wait-bg);
+  border: 1px solid var(--badge-wait-brd);
+  color: var(--badge-wait-ink);
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--loss) 45%, transparent);
+  white-space: nowrap;
+}
+
+.bc-valuation.is-alert {
+  --hero-accent: var(--loss);
+  border-color: color-mix(in srgb, var(--loss) 46%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 0 22px -10px color-mix(in srgb, var(--loss) 55%, transparent);
+}
+
+.bento-card.is-pvp-alert {
+  border-color: color-mix(in srgb, var(--loss) 42%, var(--bento-outer-brd));
+  box-shadow:
+    var(--bento-inner-ring),
+    0 0 0 1px color-mix(in srgb, var(--loss) 22%, transparent),
+    var(--bento-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card.is-pvp-alert:hover {
+    border-color: color-mix(in srgb, var(--loss) 62%, var(--bento-outer-brd));
+    box-shadow:
+      var(--bento-inner-ring),
+      0 0 0 1px color-mix(in srgb, var(--loss) 35%, transparent),
+      var(--bento-shadow-hover);
+  }
+}
+
+#editor [data-o="pegVal"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Bloco de P/VP Papel dentro do Editor */
+.ed-pvp-paper {
+  padding-top: 2px;
+}
+
+.pvp-paper-note {
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: .8rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+  background: var(--sunk);
+  border: 1px solid var(--line-2);
+}
+
+.pvp-paper-note.is-alert {
+  background: var(--badge-wait-bg);
+  border-color: var(--badge-wait-brd);
+  color: var(--badge-wait-ink);
+  font-weight: 600;
+}
+
+.pvp-paper-note.is-ok {
+  background: var(--badge-buy-bg);
+  border-color: var(--badge-buy-brd);
+  color: var(--badge-buy-ink);
+  font-weight: 600;
+}
+
+/* Mobile estreito (< 420px): garante leitura confortável sem overflow */
+@media (max-width: 419px) {
+  .bc-hero-val {
+    font-size: 1.18rem;
+  }
+  .thesis-pill {
+    font-size: .74rem;
+    padding: 0 5px;
+    gap: 3px;
+  }
+  .bc-sec-metrics {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+}

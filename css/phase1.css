@@ -1,0 +1,316 @@
+/* =========================================================================
+   Fase 1: Estabilidade, Feedback Visual, Backup JSON e Performance Mobile
+   ========================================================================= */
+
+:root {
+  /* Badges de status vibrantes (Modo Claro) */
+  --badge-buy-bg: rgba(16, 185, 129, .16);
+  --badge-buy-brd: rgba(5, 150, 105, .34);
+  --badge-buy-ink: #067647;
+  --badge-buy-dot: #10B981;
+
+  --badge-wait-bg: rgba(239, 68, 68, .14);
+  --badge-wait-brd: rgba(225, 29, 72, .30);
+  --badge-wait-ink: #B4233C;
+  --badge-wait-dot: #EF4444;
+
+  --badge-na-bg: rgba(103, 98, 123, .12);
+  --badge-na-brd: rgba(103, 98, 123, .24);
+  --badge-na-ink: var(--ink-2);
+}
+
+[data-theme="dark"] {
+  /* Badges de status vibrantes (Modo Escuro) */
+  --badge-buy-bg: rgba(16, 185, 129, .20);
+  --badge-buy-brd: rgba(52, 211, 153, .38);
+  --badge-buy-ink: #4ADE80;
+  --badge-buy-dot: #34D399;
+
+  --badge-wait-bg: rgba(244, 63, 94, .20);
+  --badge-wait-brd: rgba(251, 113, 133, .38);
+  --badge-wait-ink: #FB7185;
+  --badge-wait-dot: #F43F5E;
+
+  --badge-na-bg: rgba(255, 255, 255, .08);
+  --badge-na-brd: rgba(255, 255, 255, .16);
+  --badge-na-ink: var(--ink-2);
+}
+
+/* =========================================================================
+   1. Cabeçalho & Controles Discretos de Backup (JSON) — Desktop e Mobile
+   ========================================================================= */
+.top {
+  gap: 10px 12px;
+}
+
+.top-actions {
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.backup-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* Sem backdrop-filter individual para poupar camadas de composição na GPU */
+.btn-backup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--glass-brd);
+  background: var(--sunk);
+  box-shadow: var(--glass-hi);
+  color: var(--ink-2);
+  font-size: .83rem;
+  font-weight: 650;
+  letter-spacing: .005em;
+  white-space: nowrap;
+  transition: background-color .16s, color .16s, border-color .16s;
+}
+
+.btn-backup svg {
+  flex: none;
+  opacity: .85;
+}
+
+.btn-backup:hover {
+  background: var(--glass-strong);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-backup:hover svg {
+  opacity: 1;
+}
+
+/* Mobile (< 760px): botões compactos na 1ª linha sem jamais causar overflow em 360px */
+@media (max-width: 759px) {
+  .top {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "brand menu" "tabs tabs";
+    padding: 12px var(--pad) 8px;
+    gap: 10px 8px;
+  }
+  .top-actions {
+    justify-self: end;
+    gap: 6px;
+  }
+  .brand b {
+    font-size: 1.48rem;
+  }
+  .brand svg {
+    width: 22px;
+    height: 22px;
+  }
+  .btn-backup,
+  .top-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+  .top-actions .btn-ghost {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 10px;
+    font-size: .84rem;
+  }
+  .btn-backup .bkp-label {
+    display: none;
+  }
+}
+
+@media (max-width: 399px) {
+  .top {
+    --pad: 12px;
+    gap: 10px 6px;
+  }
+  .top-actions,
+  .backup-actions {
+    gap: 4px;
+  }
+  .brand b {
+    font-size: 1.38rem;
+  }
+  .btn-backup,
+  .top-actions .icon-btn {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  .top-actions .btn-ghost {
+    height: 34px;
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: .8rem;
+  }
+}
+
+/* Tablet / Desktop médio (760px – 1159px): grid auto 1fr auto evita assimetria */
+@media (min-width: 760px) {
+  .top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand tabs menu";
+    gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+  .tabs-nav {
+    justify-self: center;
+  }
+  .top-actions {
+    justify-self: end;
+    gap: 8px;
+  }
+  .top-actions .btn-ghost,
+  .top-actions .icon-btn,
+  .btn-backup {
+    height: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1120px) {
+  .btn-backup .bkp-sub {
+    display: none;
+  }
+  .btn-backup {
+    padding: 0 10px;
+  }
+}
+
+/* =========================================================================
+   2. Feedback Visual: Tags / Badges de Status nos Ativos
+   ========================================================================= */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font: 700 .7rem/1.25 var(--f-text);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: none;
+  border: 1px solid transparent;
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.status-badge--buy {
+  background: var(--badge-buy-bg);
+  border-color: var(--badge-buy-brd);
+  color: var(--badge-buy-ink);
+}
+.status-badge--buy::before {
+  background: var(--badge-buy-dot);
+  box-shadow: 0 0 6px var(--badge-buy-dot);
+}
+
+.status-badge--wait {
+  background: var(--badge-wait-bg);
+  border-color: var(--badge-wait-brd);
+  color: var(--badge-wait-ink);
+}
+.status-badge--wait::before {
+  background: var(--badge-wait-dot);
+}
+
+.status-badge--na {
+  background: var(--badge-na-bg);
+  border-color: var(--badge-na-brd);
+  color: var(--badge-na-ink);
+}
+.status-badge--na::before {
+  background: var(--ink-3);
+  opacity: .55;
+}
+
+/* Badge complementar no veredito do editor */
+.verdict-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+/* =========================================================================
+   3. Seção Benjamin Graham & Máscara de Exceção "N/A"
+   ========================================================================= */
+.graham summary {
+  justify-content: flex-start;
+}
+
+.graham-preview {
+  margin-left: auto;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.graham-outputs {
+  padding: 2px 0 6px;
+}
+
+.graham-outputs .lg.out {
+  min-height: 36px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.graham-outputs .lg.out:last-child {
+  border-bottom: 0;
+}
+
+.na-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--badge-na-bg);
+  border: 1px solid var(--badge-na-brd);
+  color: var(--badge-na-ink);
+  font: 700 .78rem/1.3 var(--f-text);
+  letter-spacing: .04em;
+}
+
+.graham p.graham-note {
+  margin: 6px 0 12px;
+  font-size: .82rem;
+  line-height: 1.38;
+  color: var(--ink-3);
+}
+
+/* =========================================================================
+   4. Otimização de Glassmorphism para Dispositivos Móveis (Android)
+   Reduz custo de GPU evitando múltiplos backdrop-filters aninhados em telas touch
+   ========================================================================= */
+@media (hover: none) and (pointer: coarse) {
+  :root {
+    --blur: blur(12px) saturate(145%);
+    --glass: rgba(255, 255, 255, .82);
+    --glass-read: rgba(255, 255, 255, .88);
+  }
+  [data-theme="dark"] {
+    --glass: rgba(34, 30, 48, .82);
+    --glass-read: rgba(34, 30, 48, .88);
+  }
+  .btn-ghost, .seg, .icon-btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
