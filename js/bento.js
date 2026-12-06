@@ -8,7 +8,8 @@
   'use strict';
 
   const Vertice = (global.Vertice = global.Vertice || {});
-  const ok = (v) => typeof v === 'number' && Number.isFinite(v);
+  const isFiniteNum = (v) => typeof v === 'number' && Number.isFinite(v);
+  const ok = isFiniteNum;
 
   function rulerDomain(ratios) {
     const r = ratios.filter(ok);
@@ -95,32 +96,32 @@
       </div>`;
   }
 
-  /** Monta o bloco central reativo (Hero Metric + fórmulas secundárias ofuscadas) sem duplicar métricas do card. */
-  function renderValuationBlock(a, c, kind, fmt) {
+  /** Calcula os textos e métricas do bloco central reativo (reutilizado no render e na atualização cirúrgica). */
+  function getValuationData(a, c, kind, fmt) {
     const { esc, brl, pct, pctSmart, num } = fmt;
     const fii = kind === 'fiis';
     const tese = c.tese || (fii ? 'tijolo' : 'dividendos');
-    const valOrNa = (v, formatter) => (ok(v) ? esc(formatter(v)) : '<span class="bc-na">N/A</span>');
+    const valOrNa = (v, formatter) => (isFiniteNum(v) ? esc(formatter(v)) : '<span class="bc-na">N/A</span>');
 
     let heroLabel = 'Preço-teto';
-    let heroValue = valOrNa(c.teto, brl);
-    let heroMeta = '';
-    let heroClass = `bc-hero--${tese}`;
+    let heroValueHtml = valOrNa(c.teto, brl);
+    let heroMetaHtml = '';
+    let isAlert = false;
     let secItems = [];
 
     if (!fii) {
       if (tese === 'dividendos') {
         heroLabel = 'Bazin · Preço-teto';
-        heroValue = valOrNa(c.bazin, brl);
+        heroValueHtml = valOrNa(c.bazin, brl);
         secItems = [
           { lbl: 'Graham', val: valOrNa(c.graham, brl) },
           { lbl: 'Gordon', val: valOrNa(c.gordon, brl) }
         ];
       } else if (tese === 'valor') {
         heroLabel = 'Graham · Valor Justo';
-        heroValue = valOrNa(c.graham, brl);
-        if (!ok(a.vpa)) {
-          heroMeta = '<span class="bc-hero-note">Informe VPA</span>';
+        heroValueHtml = valOrNa(c.graham, brl);
+        if (!isFiniteNum(a.vpa)) {
+          heroMetaHtml = '<span class="bc-hero-note">Informe VPA</span>';
         }
         secItems = [
           { lbl: 'Bazin', val: valOrNa(c.bazin, brl) },
@@ -128,34 +129,38 @@
         ];
       } else {
         // crescimento: Gordon/PEG assume destaque; Bazin e Graham ocultos
-        if (ok(c.gordon)) {
+        if (isFiniteNum(c.gordon)) {
           heroLabel = 'Gordon · Preço Justo';
-          heroValue = esc(brl(c.gordon));
-          if (ok(c.peg)) {
-            heroMeta = `<span class="bc-peg-chip bc-peg-chip--${c.pegStatus}">PEG <span class="mono">${esc(num(c.peg, 2))}</span> · ${esc(c.pegLabel)}</span>`;
+          heroValueHtml = esc(brl(c.gordon));
+          if (isFiniteNum(c.peg)) {
+            heroMetaHtml = `<span class="bc-peg-chip bc-peg-chip--${c.pegStatus}">PEG <span class="mono">${esc(num(c.peg, 2))}</span> · ${esc(c.pegLabel)}</span>`;
           }
         } else {
           heroLabel = 'PEG Ratio';
-          heroValue = ok(c.peg) ? `${esc(num(c.peg, 2))}x` : '<span class="bc-na">N/A</span>';
-          heroMeta = ok(c.peg)
+          heroValueHtml = isFiniteNum(c.peg) ? `${esc(num(c.peg, 2))}x` : '<span class="bc-na">N/A</span>';
+          heroMetaHtml = isFiniteNum(c.peg)
             ? `<span class="bc-peg-chip bc-peg-chip--${c.pegStatus}">${esc(c.pegLabel)}</span>`
             : '<span class="bc-hero-note">LPA &amp; CAGR &gt; 0</span>';
         }
         secItems = [
-          { lbl: 'P/L', val: ok(c.pl) ? `${esc(num(c.pl, 1))}x` : '<span class="bc-na">N/A</span>' },
-          { lbl: 'CAGR', val: ok(a.cagr) ? esc(pctSmart(a.cagr)) : '<span class="bc-na">N/A</span>' }
+          { lbl: 'P/L', val: isFiniteNum(c.pl) ? `${esc(num(c.pl, 1))}x` : '<span class="bc-na">N/A</span>' },
+          { lbl: 'CAGR', val: isFiniteNum(a.cagr) ? esc(pctSmart(a.cagr)) : '<span class="bc-na">N/A</span>' }
         ];
       }
     } else if (tese === 'papel') {
-      heroLabel = 'P/VP Alvo ≤ 1,05x';
-      heroValue = ok(a.pvp) && a.pvp > 0 ? `${esc(num(a.pvp, 2))}x` : '<span class="bc-na">N/A</span>';
+      const capTxt = isFiniteNum(c.pvpCap) ? `${esc(num(c.pvpCap, 2))}x` : '—';
+      const iconFn = Vertice.Valuation && Vertice.Valuation.renderIcon;
+      const alertIco = iconFn ? iconFn('alert-triangle', 13) : '';
+      const checkIco = iconFn ? iconFn('check', 13) : '';
+      heroLabel = `P/VP Alvo ≤ ${capTxt}`;
+      heroValueHtml = isFiniteNum(a.pvp) && a.pvp > 0 ? `${esc(num(a.pvp, 2))}x` : '<span class="bc-na">N/A</span>';
       if (c.pvpAlert) {
-        heroClass += ' is-alert';
-        heroMeta = '<span class="bc-pvp-alert" role="status">⚠ Acima de 1,05x</span>';
-      } else if (ok(a.pvp) && a.pvp > 0) {
-        heroMeta = `<span class="bc-pvp-ok">✓ Teto ${esc(brl(c.pvpTeto))}</span>`;
+        isAlert = true;
+        heroMetaHtml = `<span class="bc-pvp-alert" role="status">${alertIco}<span>Acima de ${capTxt}</span></span>`;
+      } else if (isFiniteNum(a.pvp) && a.pvp > 0) {
+        heroMetaHtml = `<span class="bc-pvp-ok">${checkIco}<span>Teto ${esc(brl(c.pvpTeto))}</span></span>`;
       } else {
-        heroMeta = '<span class="bc-hero-note">Informe P/VP</span>';
+        heroMetaHtml = '<span class="bc-hero-note">Informe P/VP</span>';
       }
       secItems = [
         { lbl: 'Teto NTN-B', val: valOrNa(c.teto, brl) },
@@ -163,10 +168,10 @@
       ];
     } else if (tese === 'fof') {
       heroLabel = 'Teto NTN-B · FOF';
-      heroValue = valOrNa(c.teto, brl);
-      if (ok(a.pvp) && a.pvp > 0) {
-        const disc = a.pvp < 1 ? 'gain' : (a.pvp > 1.05 ? 'loss' : '');
-        heroMeta = `<span class="bc-hero-delta ${disc}">P/VP ${esc(num(a.pvp, 2))}x</span>`;
+      heroValueHtml = valOrNa(c.teto, brl);
+      if (isFiniteNum(a.pvp) && a.pvp > 0) {
+        const disc = a.pvp < 1 ? 'gain' : (isFiniteNum(c.pvpCap) && a.pvp > c.pvpCap ? 'loss' : '');
+        heroMetaHtml = `<span class="bc-hero-delta ${disc}">P/VP ${esc(num(a.pvp, 2))}x</span>`;
       }
       secItems = [
         { lbl: 'VP/Cota', val: valOrNa(c.vp, brl) },
@@ -175,38 +180,47 @@
     } else {
       // tijolo
       heroLabel = 'Teto NTN-B · Tijolo';
-      heroValue = valOrNa(c.teto, brl);
+      heroValueHtml = valOrNa(c.teto, brl);
       secItems = [
-        { lbl: 'P/VP', val: ok(a.pvp) && a.pvp > 0 ? `${esc(num(a.pvp, 2))}x` : '<span class="bc-na">N/A</span>' },
+        { lbl: 'P/VP', val: isFiniteNum(a.pvp) && a.pvp > 0 ? `${esc(num(a.pvp, 2))}x` : '<span class="bc-na">N/A</span>' },
         { lbl: 'VP/Cota', val: valOrNa(c.vp, brl) }
       ];
     }
 
-    const secHtml = secItems.length
-      ? `<div class="bc-sec-metrics" aria-label="Métricas secundárias">
-           ${secItems.map((it) => `
-             <span class="bc-sec-item">
-               <span class="bc-sec-lbl">${esc(it.lbl)}</span>
-               <span class="bc-sec-val mono">${it.val}</span>
-             </span>`).join('')}
-         </div>`
-      : '';
+    return { tese, heroLabel, heroValueHtml, heroMetaHtml, isAlert, secItems };
+  }
+
+  /** Monta o bloco central reativo com alinhamento rigoroso por Grid (Preço-teto e Cotação sempre na mesma linha). */
+  function renderValuationBlock(a, c, kind, fmt) {
+    const { esc, brl } = fmt;
+    const vd = getValuationData(a, c, kind, fmt);
+    const heroClass = `bc-hero--${vd.tese}${vd.isAlert ? ' is-alert' : ''}`;
+
+    const secItems = vd.secItems.length
+      ? vd.secItems
+      : [{ lbl: '—', val: '<span class="bc-na">N/A</span>' }, { lbl: '—', val: '<span class="bc-na">N/A</span>' }];
+
+    const secHtml = `<div class="bc-sec-metrics" aria-label="Métricas secundárias">
+      ${secItems.map((it) => `
+        <span class="bc-sec-item">
+          <span class="bc-sec-lbl">${esc(it.lbl)}</span>
+          <span class="bc-sec-val mono">${it.val}</span>
+        </span>`).join('')}
+    </div>`;
 
     return `
       <div class="bc-valuation ${heroClass}">
         <div class="bc-hero-row">
           <div class="bc-hero-main">
-            <span class="bc-hero-lbl">${esc(heroLabel)}</span>
-            <div class="bc-hero-val-wrap">
-              <span class="bc-hero-val mono">${heroValue}</span>
-              ${heroMeta}
-            </div>
+            <span class="bc-hero-lbl">${esc(vd.heroLabel)}</span>
+            <span class="bc-hero-val mono">${vd.heroValueHtml}</span>
           </div>
           <div class="bc-quote-col">
             <span class="bc-lbl">Cotação</span>
             <span class="bc-val">${esc(brl(a.price))}</span>
           </div>
         </div>
+        <div class="bc-hero-meta-slot">${vd.heroMetaHtml || ''}</div>
         ${secHtml}
       </div>`;
   }
@@ -243,20 +257,26 @@
 
     // Avaliação do card coerente com a Tese escolhida
     const evalCard = c.card || { teto: c.teto, margem: c.margem, ratio: c.ratio, basisLabel: fii ? 'NTN-B' : 'Bazin' };
+    const hasValidMargem = isFiniteNum(evalCard.margem);
+    const hasValidRuler = hasValidMargem && isFiniteNum(evalCard.ratio);
     const t = tone(evalCard.margem);
     const tX = xPos(1, dom);
 
-    let ruler = `<span class="r-teto" style="left:${tX.toFixed(2)}%"></span>`;
-    let ratioLabel = tese === 'valor' && !ok(a.vpa) ? 'Informe o VPA' : 'Sem preço-teto';
-    if (ok(evalCard.ratio)) {
+    let ruler = '';
+    let ratioLabel = tese === 'valor' && !isFiniteNum(a.vpa) ? 'Informe o VPA' : 'Sem preço-teto';
+    if (hasValidRuler) {
       const raw = xPos(evalCard.ratio, dom);
       const p = Math.max(0, Math.min(100, raw));
       const clip = raw !== p;
       const l = Math.min(p, tX), w = Math.abs(tX - p);
-      ruler = `<span class="r-gap ${t}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></span>
-               <span class="r-teto" style="left:${tX.toFixed(2)}%"></span>
-               <span class="r-dot ${t} ${clip ? 'clip' : ''}" style="left:${p.toFixed(2)}%"></span>`;
-      ratioLabel = `${esc(evalCard.basisLabel)} · <span class="mono">${Math.round(evalCard.ratio * 100)}%</span> do teto`;
+      if (isFiniteNum(l) && isFiniteNum(w) && isFiniteNum(p) && isFiniteNum(tX)) {
+        ruler = `<span class="r-gap ${t}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></span>
+                 <span class="r-teto" style="left:${tX.toFixed(2)}%"></span>
+                 <span class="r-dot ${t} ${clip ? 'clip' : ''}" style="left:${p.toFixed(2)}%"></span>`;
+        ratioLabel = `${esc(evalCard.basisLabel)} · <span class="mono">${Math.round(evalCard.ratio * 100)}%</span> do teto`;
+      }
+    } else if (hasValidMargem && isFiniteNum(tX)) {
+      ruler = `<span class="r-teto" style="left:${tX.toFixed(2)}%"></span>`;
     }
 
     const qtyTag = ok(a.qty) && a.qty > 0
@@ -278,6 +298,8 @@
         data-id="${esc(a.id)}"
         data-kind="${kind}"
         data-tese="${esc(tese)}"
+        data-dom-lo="${dom[0]}"
+        data-dom-hi="${dom[1]}"
         aria-label="${esc(ariaLabel)}">
         <div class="bc-top">
           <div class="bc-id">
@@ -294,10 +316,10 @@
             <span class="bc-ratio">${ratioLabel}</span>
             <span class="bc-foot-right">
               ${Vertice.Status.renderBadge(evalCard.margem)}
-              <span class="bc-margin ${ok(evalCard.margem) ? t : 'is-empty'}">${ok(evalCard.margem) ? esc(pct(evalCard.margem, 1, true)) : 'sem dados'}</span>
+              <span class="bc-margin ${hasValidMargem ? t : 'is-empty'}">${hasValidMargem ? esc(pct(evalCard.margem, 1, true)) : 'sem dados'}</span>
             </span>
           </div>
-          <div class="bc-ruler" aria-hidden="true">
+          <div class="bc-ruler${hasValidMargem ? '' : ' is-empty-ruler'}" aria-hidden="true">
             <div class="bc-ruler-track">${ruler}</div>
           </div>
         </div>
@@ -306,16 +328,17 @@
 
   /** Renderiza uma seção de categoria ("Ações" ou "Fundos Imobiliários (FIIs)"). */
   function renderCategorySection(kind, ctx) {
-    const { totalCount, visibleItems, ipcaPlus, onlyBelow, picking, picked, activeKind, selId, fmt } = ctx;
-    const { esc, pctSmart } = fmt;
+    const { totalCount, visibleItems, ipcaPlus, pvpPaperCap, onlyBelow, picking, picked, activeKind, selId, fmt } = ctx;
+    const { esc, pctSmart, num } = fmt;
     const fii = kind === 'fiis';
 
     const title = fii ? 'Fundos Imobiliários (FIIs)' : 'Ações';
     const colorVar = fii ? 'var(--c-fiis)' : 'var(--c-acoes)';
     const addLabel = fii ? '+ Adicionar FII' : '+ Adicionar ação';
     const countTxt = `${totalCount} ${totalCount === 1 ? 'ativo' : 'ativos'}`;
+    const capTxt = isFiniteNum(pvpPaperCap) ? `${esc(num(pvpPaperCap, 2))}x` : '—';
     const metaHtml = fii
-      ? `Taxa base NTN-B: <span class="mono">${esc(pctSmart(ipcaPlus))}</span> · P/VP Papel ≤ <span class="mono">1,05x</span>`
+      ? `Taxa base NTN-B: <span class="mono">${esc(pctSmart(ipcaPlus))}</span> · P/VP Papel ≤ <span class="mono">${capTxt}</span>`
       : 'Bazin · Graham · Gordon &amp; PEG dinâmicos por tese';
 
     let bodyHtml;
@@ -370,7 +393,7 @@
     const {
       catFilter, onlyBelow, sort, picking, picked,
       stocksTotal, fiisTotal, stocksVis, fiisVis,
-      ipcaPlus, activeKind, selId, fmt
+      ipcaPlus, pvpPaperCap, activeKind, selId, fmt
     } = ctx;
 
     const totalVisible = stocksVis.length + fiisVis.length;
@@ -410,6 +433,7 @@
         totalCount: fiisTotal,
         visibleItems: fiisVis,
         ipcaPlus,
+        pvpPaperCap,
         onlyBelow,
         picking,
         picked,
@@ -505,6 +529,8 @@
     renderHero,
     renderBoard,
     renderAllocCards,
-    handleGridKeydown
+    handleGridKeydown,
+    getValuationData,
+    renderCardSub
   };
 })(window);

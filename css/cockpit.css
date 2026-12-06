@@ -348,8 +348,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px 6px 10px;
+  gap: 10px;
+  padding: 8px 10px 8px 12px;
   border-radius: 11px;
   background: var(--sunk);
   border: 1px solid var(--line-2);
@@ -366,10 +366,10 @@
 }
 
 .pos-item input {
-  width: 68px;
-  height: 30px;
-  padding: 0 7px;
-  border-radius: 7px;
+  width: 74px;
+  height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
   border: 1px solid var(--glass-brd);
   background: var(--glass-strong);
   text-align: right;
@@ -385,38 +385,48 @@
   box-shadow: 0 0 0 2px var(--violet-soft);
 }
 
-/* Badge discreto de quantidade no card Bento e bloco de posição no Editor */
+/* Badge sutil de quantidade no card Bento e bloco de posição no Editor */
 .bc-qty-tag {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
+  padding: 2px 7px;
+  margin-left: 2px;
   border-radius: 6px;
-  background: var(--violet-soft);
-  color: var(--violet);
+  background: rgba(28, 24, 48, .055);
+  border: 1px solid rgba(28, 24, 48, .12);
+  color: var(--ink-2);
   font-family: var(--f-mono);
-  font-size: .7rem;
-  font-weight: 700;
+  font-size: .69rem;
+  font-weight: 600;
+  line-height: 1.25;
   vertical-align: middle;
+  flex: none;
+}
+
+[data-theme="dark"] .bc-qty-tag {
+  background: rgba(15, 13, 24, .54);
+  border-color: rgba(255, 255, 255, .11);
+  color: #94A3B8;
 }
 
 .ed-pos-box {
-  margin: 0 18px;
-  padding: 10px 0 8px;
+  margin: 0 22px;
+  padding: 14px 0 12px;
   border-top: 1px solid var(--line-2);
 }
 
 .ed-pos-box .lg {
-  min-height: 40px;
-  padding: 2px 0;
+  min-height: 52px;
+  padding: 8px 0;
   border-bottom: 0;
 }
 
 .ed-pos-summary {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 6px;
-  font-size: .78rem;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: .8rem;
   color: var(--ink-3);
 }
 

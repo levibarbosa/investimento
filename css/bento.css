@@ -12,8 +12,8 @@
   --bento-inner-ring: inset 0 0 0 1px rgba(255, 255, 255, .14);
   --bento-outer-brd: rgba(70, 50, 140, .12);
   --bento-outer-brd-hover: rgba(106, 31, 224, .30);
-  --bento-bg: linear-gradient(155deg, rgba(255, 255, 255, .84) 0%, rgba(255, 255, 255, .68) 100%);
-  --bento-bg-hover: linear-gradient(155deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .80) 100%);
+  --bento-bg: linear-gradient(155deg, color-mix(in srgb, var(--surface) 84%, transparent) 0%, color-mix(in srgb, var(--surface) 68%, transparent) 100%);
+  --bento-bg-hover: linear-gradient(155deg, color-mix(in srgb, var(--surface) 94%, transparent) 0%, color-mix(in srgb, var(--surface) 80%, transparent) 100%);
   --bento-shadow:
     0 2px 6px rgba(40, 24, 96, .05),
     0 12px 26px -12px rgba(40, 24, 96, .15);
@@ -37,8 +37,8 @@
   --bento-inner-ring: inset 0 0 0 1px rgba(255, 255, 255, .13);
   --bento-outer-brd: rgba(255, 255, 255, .09);
   --bento-outer-brd-hover: rgba(164, 124, 255, .38);
-  --bento-bg: linear-gradient(155deg, rgba(42, 37, 59, .72) 0%, rgba(28, 24, 41, .60) 100%);
-  --bento-bg-hover: linear-gradient(155deg, rgba(50, 44, 70, .84) 0%, rgba(33, 29, 48, .72) 100%);
+  --bento-bg: linear-gradient(155deg, color-mix(in srgb, var(--surface) 72%, transparent) 0%, color-mix(in srgb, var(--surface) 60%, transparent) 100%);
+  --bento-bg-hover: linear-gradient(155deg, color-mix(in srgb, var(--surface) 84%, transparent) 0%, color-mix(in srgb, var(--surface) 72%, transparent) 100%);
   --bento-shadow:
     0 2px 8px rgba(0, 0, 0, .28),
     0 14px 30px -12px rgba(0, 0, 0, .54);
@@ -95,20 +95,20 @@
 
 /* Harmonização óptica de tamanhos para Roboto Mono em todos os módulos */
 .field input:not([data-clsname]) {
-  font-size: .92rem;
+  font-size: .94rem;
   font-weight: 600;
-  padding: 0 9px;
+  padding: 8px 12px;
 }
 
 #editor {
-  --field-w: 10rem;
-  --field-h: 38px;
-  --unit-w: 3.25rem;
+  --field-w: 10.6rem;
+  --field-h: 44px;
+  --unit-w: 3.45rem;
 }
 
 #editor .ledger {
-  --field-w: 10rem;
-  --field-h: 38px;
+  --field-w: 10.6rem;
+  --field-h: 44px;
 }
 
 #editor .lg.total .val,
@@ -562,10 +562,10 @@
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 12px;
   cursor: pointer;
   min-width: 0;
+  height: 100%;
   user-select: none;
 }
 
@@ -602,6 +602,7 @@
   justify-content: space-between;
   gap: 10px;
   min-width: 0;
+  min-height: 48px;
 }
 
 .bc-id {
@@ -611,14 +612,18 @@
 
 .bc-ticker {
   display: block;
-  font: 800 1.48rem/1 var(--f-cond);
+  font: 800 1.48rem/1.05 var(--f-cond);
   letter-spacing: .02em;
   color: var(--ink);
 }
 
 .bc-sub {
-  display: block;
-  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin-top: 5px;
+  min-height: 20px;
   font-size: .78rem;
   color: var(--ink-3);
   white-space: nowrap;
@@ -700,6 +705,7 @@
 .bc-foot {
   display: grid;
   gap: 6px;
+  margin-top: auto;
 }
 
 .bc-margin-row {
@@ -750,6 +756,12 @@
 
 .bc-ruler {
   padding: 0 6px;
+  min-height: 14px;
+}
+
+.bc-ruler.is-empty-ruler {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .bc-ruler-track {
@@ -910,7 +922,7 @@
 .bac-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--violet), var(--gain));
+  background: linear-gradient(90deg, var(--violet), var(--c-rf), var(--gain));
   border-radius: 6px;
 }
 
@@ -1091,10 +1103,10 @@
 
 /* --- 7.1 Seletor de Tese no Editor / Modal de Adicionar Ativo --- */
 .ed-thesis {
-  padding: 10px 18px 12px;
+  padding: 14px 22px 16px;
   border-bottom: 1px solid var(--line-2);
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .ed-thesis-head {
@@ -1115,7 +1127,7 @@
 }
 
 .ed-thesis-hint {
-  font-size: .74rem;
+  font-size: .76rem;
   color: var(--ink-2);
   text-align: right;
   white-space: nowrap;
@@ -1126,16 +1138,16 @@
 .thesis-pills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 .thesis-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 0 8px;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 10px;
   border-radius: 999px;
   border: 1px solid var(--bento-outer-brd);
   background: var(--sunk);
@@ -1154,8 +1166,17 @@
 }
 
 .thesis-pill .tp-ico {
-  font-size: .82rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+
+.thesis-pill .tp-ico svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .thesis-pill--dividendos  { --tp-c: var(--tese-dividendos); }
@@ -1179,8 +1200,8 @@
   --tb-c: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 9px;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--tb-c) 14%, var(--thesis-badge-bg));
   border: 1px solid rgba(255, 255, 255, .16);
@@ -1188,10 +1209,11 @@
     inset 0 1px 0 rgba(255, 255, 255, .18),
     0 1px 4px rgba(0, 0, 0, .06);
   color: var(--ink);
-  font: 700 .67rem/1.2 var(--f-text);
+  font: 700 .68rem/1.2 var(--f-text);
   letter-spacing: .035em;
   text-transform: uppercase;
   white-space: nowrap;
+  flex: none;
 }
 
 :root .thesis-badge {
@@ -1204,9 +1226,18 @@
 }
 
 .thesis-badge .tb-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--tb-c);
-  font-size: .74rem;
-  line-height: 1;
+  flex: none;
+  line-height: 0;
+}
+
+.thesis-badge .tb-ico svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
 
 .thesis-badge--dividendos  { --tb-c: var(--tese-dividendos); }
@@ -1216,13 +1247,16 @@
 .thesis-badge--tijolo      { --tb-c: var(--tese-tijolo); }
 .thesis-badge--fof         { --tb-c: var(--tese-fof); }
 
-/* --- 7.3 Bloco Central Reativo: Hero Metric + Métricas Secundárias (opacity: 0.5) --- */
+/* --- 7.3 Bloco Central Reativo: Grid Alinhado + Métricas Secundárias Legíveis --- */
 .bc-valuation {
   --hero-accent: var(--amber-ink);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(22px, auto) auto;
+  align-content: space-between;
+  flex: 1;
+  min-height: 126px;
   gap: 8px;
-  padding: 11px 13px;
+  padding: 12px 14px;
   border-radius: 14px;
   background:
     radial-gradient(120% 110% at 0% 0%, color-mix(in srgb, var(--hero-accent) 13%, transparent), transparent 62%),
@@ -1240,7 +1274,7 @@
 }
 
 [data-theme="dark"] .bc-valuation {
-  border-color: rgba(255, 255, 255, .10);
+  border-color: rgba(255, 255, 255, .11);
 }
 
 .bc-hero--dividendos  { --hero-accent: var(--tese-dividendos); }
@@ -1251,24 +1285,25 @@
 .bc-hero--fof         { --hero-accent: var(--tese-fof); }
 
 .bc-hero-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
   min-width: 0;
 }
 
 .bc-hero-main {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
-  flex: 1;
 }
 
 .bc-hero-lbl {
-  font-size: .68rem;
+  font-size: .69rem;
   font-weight: 700;
+  line-height: 1.25;
+  min-height: 15px;
   text-transform: uppercase;
   letter-spacing: .055em;
   color: color-mix(in srgb, var(--hero-accent) 82%, var(--ink-2));
@@ -1277,21 +1312,25 @@
   text-overflow: ellipsis;
 }
 
-.bc-hero-val-wrap {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 7px;
-  min-width: 0;
-}
-
 .bc-hero-val {
   font-size: 1.32rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: baseline;
   color: var(--hero-accent);
-  text-shadow: 0 0 18px color-mix(in srgb, var(--hero-accent) 30%, transparent);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--hero-accent) 26%, transparent);
   white-space: nowrap;
+}
+
+.bc-hero-meta-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .bc-hero-delta {
@@ -1305,7 +1344,7 @@
 .bc-hero-delta.loss { color: var(--loss); }
 
 .bc-hero-note {
-  font-size: .7rem;
+  font-size: .74rem;
   font-weight: 600;
   color: var(--ink-3);
   white-space: nowrap;
@@ -1315,57 +1354,66 @@
   font-family: var(--f-text);
   font-size: .82em;
   font-weight: 700;
-  opacity: .6;
+  color: var(--ink-3);
+  opacity: .9;
 }
 
 .bc-quote-col {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
+  gap: 4px;
   flex: none;
-  padding-left: 10px;
+  padding-left: 12px;
   border-left: 1px solid var(--line-2);
 }
 
-.bc-quote-col .bc-val {
-  font-size: .92rem;
-  font-weight: 600;
-  color: var(--ink-2);
+.bc-quote-col .bc-lbl {
+  line-height: 1.25;
+  min-height: 15px;
 }
 
-/* Linha secundária ofuscada (opacity: 0.5) para fórmulas menos relevantes na tese */
+.bc-quote-col .bc-val {
+  font-size: .96rem;
+  font-weight: 650;
+  line-height: 1.15;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink);
+}
+
+/* Linha secundária com contraste acessível (slate-400 / slate-300 no Dark Mode) */
 .bc-sec-metrics {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  padding-top: 7px;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  opacity: .5;
-  transition: opacity .18s ease;
+  gap: 6px 12px;
+  min-height: 28px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
   min-width: 0;
+  transition: border-color .18s ease;
 }
 
 :root .bc-sec-metrics {
   border-top-color: var(--line-2);
 }
 
-.bento-card:hover .bc-sec-metrics,
-.bento-card:focus-visible .bc-sec-metrics {
-  opacity: .76;
-}
-
 .bc-sec-item {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
-  font-size: .73rem;
-  color: var(--ink-2);
+  font-size: .76rem;
+  color: var(--ink-3);
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.bc-sec-item:last-child {
+  justify-content: flex-end;
 }
 
 .bc-sec-lbl {
@@ -1375,6 +1423,12 @@
 
 .bc-sec-val {
   font-weight: 650;
+  color: var(--ink-2);
+  transition: color .18s ease;
+}
+
+.bento-card:hover .bc-sec-val,
+.bento-card:focus-visible .bc-sec-val {
   color: var(--ink);
 }
 
@@ -1416,7 +1470,8 @@
 .bc-pvp-ok {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
+  gap: 4px;
+  padding: 2px 8px;
   border-radius: 999px;
   font: 700 .67rem/1.25 var(--f-mono);
   background: var(--badge-buy-bg);
@@ -1428,7 +1483,7 @@
 .bc-pvp-alert {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   padding: 2px 8px;
   border-radius: 999px;
   font: 700 .68rem/1.25 var(--f-text);
@@ -1437,6 +1492,11 @@
   color: var(--badge-wait-ink);
   box-shadow: 0 0 12px -2px color-mix(in srgb, var(--loss) 45%, transparent);
   white-space: nowrap;
+}
+
+.bc-pvp-ok svg,
+.bc-pvp-alert svg {
+  flex: none;
 }
 
 .bc-valuation.is-alert {
@@ -1479,14 +1539,22 @@
 }
 
 .pvp-paper-note {
-  margin: 6px 0 8px;
-  padding: 8px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
   border-radius: 10px;
   font-size: .8rem;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--ink-2);
   background: var(--sunk);
   border: 1px solid var(--line-2);
+}
+
+.pvp-paper-note svg {
+  flex: none;
+  margin-top: 1px;
 }
 
 .pvp-paper-note.is-alert {

@@ -85,14 +85,14 @@
   color-scheme: dark;
     --paper: #110F18;
     --surface: #1D1A27;
-    --sunk: rgba(255, 255, 255, .05);
-    --hover: rgba(255, 255, 255, .04);
+    --sunk: rgba(255, 255, 255, .055);
+    --hover: rgba(255, 255, 255, .05);
     --ring: #221E2E;
-    --ink: #ECEAF3;
-    --ink-2: #ABA6BE;
-    --ink-3: #948FA8;
-    --line: #322E41;
-    --line-2: rgba(255, 255, 255, .07);
+    --ink: #F1F5F9;
+    --ink-2: #CBD5E1;
+    --ink-3: #94A3B8;
+    --line: #36324A;
+    --line-2: rgba(255, 255, 255, .085);
     --violet: #A47CFF;
     --violet-soft: rgba(164, 124, 255, .16);
     --on-loss: #2A0A12;
@@ -105,13 +105,13 @@
     --loss-soft: rgba(255, 110, 132, .16);
     --scrim: rgba(0, 0, 0, .55);
     --shadow-pop: 0 18px 40px -12px rgba(0, 0, 0, .6);
-    --glass: rgba(34, 30, 48, .5);
-    --glass-read: rgba(34, 30, 48, .5);
-    --glass-overlay: rgba(26, 23, 38, .95);
-    --glass-strong: rgba(28, 25, 40, .88);
-    --glass-brd: rgba(255, 255, 255, .09);
+    --glass: rgba(30, 27, 44, .58);
+    --glass-read: rgba(30, 27, 44, .64);
+    --glass-overlay: rgba(26, 23, 38, .96);
+    --glass-strong: rgba(28, 25, 40, .92);
+    --glass-brd: rgba(255, 255, 255, .11);
     --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, 0) 40%);
-    --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .08);
+    --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .09);
     --glass-shadow: 0 16px 40px -14px rgba(0, 0, 0, .7);
     --bg-art:
       radial-gradient(42vmax 38vmax at 4% -4%, rgba(124, 58, 237, .30), transparent 62%),
@@ -167,7 +167,7 @@ body::before {
 }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-[hidden] { display: none !important; }
+[hidden], .hidden { display: none !important; }
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -274,8 +274,11 @@ button { cursor: pointer; }
   align-items: start;
 }
 @media (min-width: 1000px) {
-  .layout { grid-template-columns: minmax(0, 1fr) 384px; gap: 24px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 396px; gap: 24px; }
   .layout.is-wide { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 1120px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 412px; gap: 26px; }
 }
 
 /* Manchete: a primeira coisa que se lê é a resposta, não um KPI */
@@ -344,10 +347,15 @@ button { cursor: pointer; }
   /* Alinha a barra à coluna da lista, longe do editor */
   .pickbar {
     left: calc(max(0px, (100vw - 1240px) / 2) + 16px);
-    width: calc(min(1240px, 100vw) - 32px - 24px - 384px);
+    width: calc(min(1240px, 100vw) - 32px - 24px - 396px);
     transform: translate(0, 140%);
   }
   .pickbar.show { transform: translate(0, 0); }
+}
+@media (min-width: 1120px) {
+  .pickbar {
+    width: calc(min(1240px, 100vw) - 32px - 26px - 412px);
+  }
 }
 .pickbar .count { font: 800 1.35rem/1 var(--f-cond); margin-right: auto; }
 .pickbar .count small { font: 500 .85rem/1 var(--f-text); color: var(--ink-3); margin-left: 4px; }
@@ -387,23 +395,24 @@ body.picking-on .layout { padding-bottom: 120px; }
     position: sticky; top: 0; z-index: 2;
     background: var(--glass-sheen), linear-gradient(var(--glass-strong), var(--glass-strong));
     border-radius: var(--r-panel) var(--r-panel) 0 0;
-    padding: 12px 18px 10px;
+    padding: 16px 22px 14px;
   }
   #editor .ed-ticker { font-size: 2.05rem; }
 
-  /* Ledger mais compacto: cabe inteiro na tela na maioria dos monitores */
-  #editor .lg { min-height: 42px; padding: 3px 0; }
-  #editor .lg-label { font-size: .94rem; }
-  #editor .lg-label small { margin-top: 1px; }
-  #editor .ledger { --field-w: 8.4rem; --field-h: 38px; }
-  #editor .lg.total { padding-top: 8px; }
+  /* Ledger com respiro visual confortável para Glassmorphism */
+  #editor .lg { min-height: 54px; padding: 10px 0; gap: 16px; }
+  #editor .lg-label { font-size: .95rem; gap: 4px; }
+  #editor .lg-label small { margin-top: 0; }
+  #editor .ledger { --field-w: 10.6rem; --field-h: 44px; padding: 10px 22px 14px; }
+  #editor .lg.total { padding-top: 14px; }
   #editor .lg.total .val, #editor .lg.verdict .val { font-size: 1.95rem; }
-  #editor .ed-facts { padding: 10px 0 10px; }
-  #editor .graham summary { padding: 9px 0; }
-  #editor .ed-actions { padding: 6px 18px 12px; }
+  #editor .ed-facts { margin: 0 22px; padding: 14px 0; gap: 12px 18px; }
+  #editor .graham { margin: 0 22px; }
+  #editor .graham summary { padding: 12px 0; }
+  #editor .ed-actions { padding: 14px 22px 18px; }
 }
-/* Telas baixas: as dicas dos campos saem, ficam só as fórmulas */
-@media (min-width: 1000px) and (max-height: 860px) {
+/* Telas muito baixas: recolhe dicas para priorizar o formulário */
+@media (min-width: 1000px) and (max-height: 580px) {
   #editor .lg:not(.out):not(.total):not(.verdict) .lg-label small:not(.err) { display: none; }
 }
 @media (max-width: 999px) {
@@ -419,11 +428,13 @@ body.picking-on .layout { padding-bottom: 120px; }
     transform: translateY(104%);
     visibility: hidden;
     transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .3s;
-    background: var(--glass-sheen), linear-gradient(var(--glass-strong), var(--glass-strong));
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: var(--glass-hi), var(--shadow-pop);
   }
   .editor.open { transform: none; visibility: visible; transition-delay: 0s; }
-  .ed-head { position: sticky; top: 0; z-index: 2; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: 18px 18px 0 0; }
+  .ed-head { position: sticky; top: 0; z-index: 2; background: var(--glass-strong); border-radius: 18px 18px 0 0; }
   .ed-grip { position: sticky; top: 0; }
 }
 .scrim {
@@ -469,19 +480,26 @@ body.picking-on .layout { padding-bottom: 120px; }
 }
 
 /* Ledger: entradas e resultados na mesma ordem da fórmula */
-.ledger { padding: 4px 18px 8px; }
+.ledger { padding: 10px 20px 14px; display: flex; flex-direction: column; gap: 4px; }
 .lg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  min-height: 50px;
-  padding: 6px 0;
+  gap: 16px;
+  min-height: 54px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line-2);
 }
 .lg:last-child { border-bottom: 0; }
-.lg-label { font-size: .97rem; line-height: 1.2; }
-.lg-label small { display: block; margin-top: 2px; font-size: .78rem; color: var(--ink-3); line-height: 1.25; }
+.lg-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: .96rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.lg-label small { display: block; margin-top: 0; font-size: .8rem; font-weight: 400; color: var(--ink-3); line-height: 1.35; }
 .lg-label small sup { font-size: .7em; }
 
 /* Campo numérico padrão do app.
@@ -489,30 +507,35 @@ body.picking-on .layout { padding-bottom: 120px; }
    e o número sempre alinhado à direita. Assim, campos empilhados formam colunas retas. */
 .field {
   display: inline-flex; align-items: stretch;
-  width: var(--field-w, 9rem); height: var(--field-h, 40px);
+  width: var(--field-w, 10rem); min-height: var(--field-h, 44px);
   padding: 0;
   overflow: hidden;
   background: var(--sunk);
   border: 1px solid var(--glass-brd);
   box-shadow: inset 0 1px 2px rgba(40, 20, 90, .06);
-  border-radius: var(--r-field);
+  border-radius: 10px;
   transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+[data-theme="dark"] .field {
+  background: rgba(15, 13, 24, .48);
+  border-color: rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .28);
 }
 .field i {
   order: -1; flex: none;
   display: flex; align-items: center; justify-content: center;
-  min-width: var(--unit-w, 2.6rem); padding: 0 8px;
+  min-width: var(--unit-w, 2.8rem); padding: 0 10px;
   font-style: normal; font-size: .8rem; font-weight: 600; letter-spacing: .01em;
-  color: var(--ink-3); white-space: nowrap;
+  color: var(--ink-2); white-space: nowrap;
   background: var(--line-2);
   border-right: 1px solid var(--glass-brd);
 }
 .field input {
   flex: 1; width: 100%; min-width: 0;
-  padding: 0 11px;
+  padding: 8px 12px;
   border: 0; background: transparent; outline: none;
   text-align: right;
-  font-weight: 650; font-size: 1.02rem;
+  font-weight: 650; font-size: .98rem; line-height: 1.3;
 }
 .field:hover { border-color: var(--line); }
 .field:focus-within { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-soft); background: var(--glass-strong); }
@@ -772,7 +795,7 @@ details.sub[open] summary svg { transform: rotate(90deg); }
 .sim { --field-w: 10rem; --unit-w: 3.7rem; }
 @media (max-width: 480px) { .sim { --field-w: 9rem; --unit-w: 3.3rem; } }
 .field.wide { width: 100%; }
-.field input::placeholder { color: var(--ink-3); opacity: .6; font-weight: 500; }
+.field input::placeholder { color: var(--ink-3); opacity: .78; font-weight: 500; }
 .sim-period { display: grid; gap: 6px; justify-items: start; }
 .seg.seg-xs { padding: 2px; }
 .seg.seg-xs button { min-height: 26px; padding: 3px 10px; font-size: .78rem; }
@@ -1314,7 +1337,8 @@ const SHEET = {
     { ticker: 'HGLG11', tese: 'tijolo', pvp: 0.95, price: 158.01, div12m: 13.21, ipca: 0,   premio: 1 },
     { ticker: 'BTCI11', tese: 'papel',  pvp: 0.93, price: 9.41,   div12m: 1.16,  ipca: 5,   premio: 2 }
   ],
-  ipcaPlus: 7
+  ipcaPlus: 7,
+  pvpPaperCap: 1.05
 };
 
 const KEY = 'vertice_v3';
@@ -1330,6 +1354,7 @@ const state = {
   stocks: [],
   fiis: [],
   ipcaPlus: 7,
+  pvpPaperCap: 1.05,
   sel: { acoes: null, fiis: null },
   draft: null,            // ativo novo ainda não adicionado
   subOpen: new Set(),     // quais tabelas de compras por classe estão abertas
@@ -1372,14 +1397,14 @@ function calcStock(s) {
   return Vertice.Valuation ? Vertice.Valuation.enrichStock(s, base) : base;
 }
 
-function calcFii(f, ipcaPlus = state.ipcaPlus) {
+function calcFii(f, ipcaPlus = state.ipcaPlus, pvpPaperCap = state.pvpPaperCap) {
   const taxa = ok(f.ipca) && ok(ipcaPlus) && ok(f.premio) ? f.ipca + ipcaPlus + f.premio : NaN;
   const teto = taxa > 0 && f.div12m > 0 ? f.div12m / (taxa / 100) : NaN;
   const margem = ok(teto) && f.price > 0 ? (teto - f.price) / f.price * 100 : NaN;
   const dy = f.price > 0 && ok(f.div12m) ? f.div12m / f.price * 100 : NaN;
   const vp = f.price > 0 && f.pvp > 0 ? f.price / f.pvp : NaN;
   const base = { taxa, teto, margem, dy, dyMes: dy / 12, vp, ratio: ok(teto) && f.price > 0 ? f.price / teto : NaN };
-  return Vertice.Valuation ? Vertice.Valuation.enrichFii(f, base) : base;
+  return Vertice.Valuation ? Vertice.Valuation.enrichFii(f, base, pvpPaperCap) : base;
 }
 
 const calc = (a, kind) => (kind === 'fiis' ? calcFii(a) : calcStock(a));
@@ -1427,7 +1452,7 @@ function parseNum(raw) {
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify({
-      stocks: state.stocks, fiis: state.fiis, ipcaPlus: state.ipcaPlus,
+      stocks: state.stocks, fiis: state.fiis, ipcaPlus: state.ipcaPlus, pvpPaperCap: state.pvpPaperCap,
       sort: state.sort, onlyBelow: state.onlyBelow, aporte: state.aporte,
       carteira: state.carteira.map((c) => ({
         ...c,
@@ -1444,6 +1469,7 @@ function loadDefaults() {
   state.stocks = withIds(clone(SHEET.stocks));
   state.fiis = withIds(clone(SHEET.fiis));
   state.ipcaPlus = SHEET.ipcaPlus;
+  state.pvpPaperCap = SHEET.pvpPaperCap;
 }
 
 /** Converte dados da versão anterior (v2), descartando os exemplos fictícios que vinham nela. */
@@ -1484,6 +1510,7 @@ function load() {
       if (Array.isArray(d.stocks)) state.stocks = d.stocks.map((s) => ({ ...s, tese: Vertice.Valuation.normalizeThesis('acoes', s) }));
       if (Array.isArray(d.fiis)) state.fiis = d.fiis.map((f) => ({ ...f, tese: Vertice.Valuation.normalizeThesis('fiis', f) }));
       if (ok(d.ipcaPlus)) state.ipcaPlus = d.ipcaPlus;
+      if (ok(d.pvpPaperCap) && d.pvpPaperCap > 0) state.pvpPaperCap = d.pvpPaperCap;
       if (d.sort) state.sort = d.sort;
       state.onlyBelow = d.onlyBelow === true;
       if (d.aporte) state.aporte = { ...state.aporte, ...d.aporte };
@@ -1638,6 +1665,7 @@ function renderBoard() {
     stocksVis,
     fiisVis,
     ipcaPlus: state.ipcaPlus,
+    pvpPaperCap: state.pvpPaperCap,
     activeKind: state.activeKind,
     selId: state.draft ? null : state.sel[state.activeKind],
     fmt: { esc, brl, pct, pctSmart, num, tone }
@@ -1720,7 +1748,8 @@ const FIELDS = {
   gordonKe: { label: 'Taxa de desconto (ke)', err: 'Use um valor entre 0% e 100%', hint: 'Padrão conservador: 10% a.a.', suf: '%', dec: [0, 2], valid: (v) => v > 0 && v < 100, optional: true, placeholder: '10' },
   gordonG:  { label: 'Crescimento perpétuo (g)', err: 'Use um valor entre 0% e 50%', hint: 'Padrão conservador: 4% a.a. (< ke)', suf: '%', dec: [0, 2], valid: (v) => v >= 0 && v < 50, optional: true, placeholder: '4' },
   plHist:   { label: 'P/L médio histórico', err: 'Precisa ser maior que zero', hint: 'Opcional · compara P/L atual à média', suf: 'x', dec: [1, 2], valid: (v) => v > 0 && v < 500, optional: true, placeholder: '—' },
-  pvp:    { label: 'P/VP', err: 'Precisa ser maior que zero',  hint: 'Teto duro 1,05x para FIIs de Papel', suf: 'x', dec: [2, 2], valid: (v) => v > 0, optional: true },
+  pvp:    { label: 'P/VP', err: 'Precisa ser maior que zero',  hint: 'Relação preço sobre valor patrimonial', suf: 'x', dec: [2, 2], valid: (v) => v > 0, optional: true },
+  pvpPaperCap: { label: 'Teto P/VP (Papel)', err: 'Use um valor maior que zero', hint: 'Limite global de P/VP para FIIs de Papel', suf: 'x', dec: [2, 2], valid: (v) => v > 0 && v <= 5, global: true },
   div12m: { label: 'Dividendo 12M', err: 'Não pode ser negativo',  hint: 'Soma dos rendimentos por cota', pre: 'R$', dec: [2, 2], valid: (v) => v >= 0 },
   ipca:   { label: 'IPCA', err: 'Use um valor entre −20% e 100%',  hint: '0% para tijolo, IPCA projetado para papel', suf: '%', dec: [0, 2], valid: (v) => v > -20 && v < 100 },
   ipcaPlus: { label: 'Tesouro IPCA+', err: 'Use um valor entre −20% e 100%',  hint: 'Juro real da NTN-B, vale para todos os FIIs', suf: '%', dec: [0, 2], valid: (v) => v > -20 && v < 100, global: true },
@@ -1728,20 +1757,26 @@ const FIELDS = {
   qty:    { label: 'Qtd. em carteira', err: 'Use um inteiro igual ou maior que 0', hint: 'Usada na renda passiva e sincronizada com Aporte', suf: 'ações', dec: [0, 0], valid: (v) => Number.isInteger(v) && v >= 0 && v <= 1e7, optional: true }
 };
 
-function fieldValue(obj, k) { return k === 'ipcaPlus' ? state.ipcaPlus : obj[k]; }
+function fieldValue(obj, k) {
+  if (k === 'ipcaPlus') return state.ipcaPlus;
+  if (k === 'pvpPaperCap') return state.pvpPaperCap;
+  return obj[k];
+}
 
 /* Campo vazio ou inválido durante a edição: some só do cálculo mostrado no editor.
    O valor salvo fica intacto, então fechar a página no meio da edição não perde nada. */
 let pendingField = null;  // { id, k }
 let focusBase = null;     // valor do campo quando recebeu o foco: { id, k, v }
+let editorDirty = false;  // indica alteração pendente de sincronização global (Hero/Cockpit/Board) no blur
 const isPending = (a, k) => !!pendingField && pendingField.id === a.id && pendingField.k === k;
 
-/** Cópia do ativo (e IPCA+) como está digitado agora, com NaN no campo pendente. */
+/** Cópia do ativo (e parâmetros globais) como está digitado agora, com NaN no campo pendente. */
 function editorView(a) {
   const p = pendingField && pendingField.id === a.id ? pendingField.k : null;
   return {
-    a: p && p !== 'ipcaPlus' ? { ...a, [p]: NaN } : a,
-    ipcaPlus: p === 'ipcaPlus' ? NaN : state.ipcaPlus
+    a: p && p !== 'ipcaPlus' && p !== 'pvpPaperCap' ? { ...a, [p]: NaN } : a,
+    ipcaPlus: p === 'ipcaPlus' ? NaN : state.ipcaPlus,
+    pvpPaperCap: p === 'pvpPaperCap' ? NaN : state.pvpPaperCap
   };
 }
 function fmtInput(k, v) {
@@ -1775,6 +1810,7 @@ function renderEditor() {
   const ed = document.getElementById('editor');
   pendingField = null;
   focusBase = null;
+  editorDirty = false;
   if (!isAssetTab()) { ed.innerHTML = ''; return; }
   const a = current();
   const fii = state.activeKind === 'fiis';
@@ -1801,7 +1837,7 @@ function renderEditor() {
             data-act="set-tese"
             data-tese="${t.key}"
             aria-pressed="${t.key === activeTese}">
-            <span class="tp-ico" aria-hidden="true">${t.icon}</span>
+            <span class="tp-ico" aria-hidden="true">${Vertice.Valuation.renderIcon(t.icon, 16)}</span>
             <span>${esc(t.label)}</span>
           </button>`).join('')}
       </div>
@@ -1824,7 +1860,8 @@ function renderEditor() {
     ? `<div class="ledger ed-pvp-box" style="padding-top:0">
          ${fieldRow(a, 'pvp')}
          <div class="ed-pvp-paper" data-o="pvpPaperBox"${activeTese === 'papel' ? '' : ' hidden'}>
-           <div class="lg out"><span class="lg-label">Teto P/VP Papel (1,05x)</span><span class="val" data-o="pvpTetoVal">—</span></div>
+           ${fieldRow(a, 'pvpPaperCap')}
+           <div class="lg out"><span class="lg-label">Teto P/VP Papel (<span data-o="pvpCapLabel">${esc(num(state.pvpPaperCap, 2))}x</span>)</span><span class="val" data-o="pvpTetoVal">—</span></div>
            <div class="pvp-paper-note" data-o="pvpPaperNote"></div>
          </div>
        </div>`
@@ -1906,8 +1943,8 @@ function updateOutputs() {
   const asset = current();
   if (!asset || !isAssetTab()) return;
   const fii = state.activeKind === 'fiis';
-  const { a, ipcaPlus } = editorView(asset);
-  const c = fii ? calcFii(a, ipcaPlus) : calcStock(a);
+  const { a, ipcaPlus, pvpPaperCap } = editorView(asset);
+  const c = fii ? calcFii(a, ipcaPlus, pvpPaperCap) : calcStock(a);
 
   if (fii) {
     setOut('taxa', ok(c.taxa) ? pctSmart(c.taxa) + ' a.a.' : '—');
@@ -1918,17 +1955,22 @@ function updateOutputs() {
     setOut('vp', brl(c.vp));
     const pvpNoteEl = document.querySelector('#editor [data-o="pvpPaperNote"]');
     if (c.tese === 'papel') {
+      const capTxt = ok(c.pvpCap) ? `${num(c.pvpCap, 2)}x` : '—';
+      setOut('pvpCapLabel', esc(capTxt));
       setOut('pvpTetoVal', ok(c.pvpTeto) ? brl(c.pvpTeto) : '<span class="na-pill">N/A</span>', c.pvpAlert ? 'loss' : 'gain');
       if (pvpNoteEl) {
         if (!ok(a.pvp) || a.pvp <= 0) {
           pvpNoteEl.className = 'pvp-paper-note';
-          pvpNoteEl.textContent = 'Informe o P/VP para validar o teto duro de 1,05x em FIIs de Papel.';
+          pvpNoteEl.innerHTML = `Informe o P/VP para validar o teto de <span class="mono">${esc(capTxt)}</span> em FIIs de Papel.`;
+        } else if (!ok(c.pvpCap)) {
+          pvpNoteEl.className = 'pvp-paper-note';
+          pvpNoteEl.textContent = 'Informe um teto de P/VP válido maior que zero.';
         } else if (c.pvpAlert) {
           pvpNoteEl.className = 'pvp-paper-note is-alert';
-          pvpNoteEl.innerHTML = `⚠ P/VP em <span class="mono">${num(a.pvp, 2)}x</span> está acima do teto duro de <span class="mono">1,05x</span> (${pct(c.pvpMargem, 1, true)}).`;
+          pvpNoteEl.innerHTML = `${Vertice.Valuation.renderIcon('alert-triangle', 15)}<span>P/VP em <span class="mono">${num(a.pvp, 2)}x</span> está acima do teto de <span class="mono">${esc(capTxt)}</span> (${pct(c.pvpMargem, 1, true)}).</span>`;
         } else {
           pvpNoteEl.className = 'pvp-paper-note is-ok';
-          pvpNoteEl.innerHTML = `✓ P/VP em <span class="mono">${num(a.pvp, 2)}x</span> dentro do limite de <span class="mono">1,05x</span> (margem <span class="mono">${pct(c.pvpMargem, 1, true)}</span>).`;
+          pvpNoteEl.innerHTML = `${Vertice.Valuation.renderIcon('check', 15)}<span>P/VP em <span class="mono">${num(a.pvp, 2)}x</span> dentro do limite de <span class="mono">${esc(capTxt)}</span> (margem <span class="mono">${pct(c.pvpMargem, 1, true)}</span>).</span>`;
         }
       }
     }
@@ -2566,6 +2608,10 @@ function closeSheet() {
   document.getElementById('scrim').classList.remove('show');
   document.body.classList.remove('locked');
   if (wasOpen) {
+    if (editorDirty && !state.draft) {
+      editorDirty = false;
+      refreshListOnly();
+    }
     // Devolve o foco para o card Bento de onde a edição saiu
     const id = state.draft ? null : state.sel[state.activeKind];
     const target = (id && document.querySelector(`#board .bento-card[data-id="${CSS.escape(id)}"]`)) || (sheetOpener && sheetOpener.isConnected ? sheetOpener : null);
@@ -2644,7 +2690,126 @@ function deleteCurrent() {
   });
 }
 
-/* Entrada de dados: atualiza o estado sem reescrever o campo enquanto a pessoa digita */
+/**
+ * Atualização cirúrgica de DOM do card ativo durante a digitação:
+ * evita destruir/recriar o Bento Grid inteiro (renderBoard) a cada tecla.
+ */
+function updateActiveCardDOM(asset, kind) {
+  if (!asset || !asset.id) return;
+  const card = document.querySelector(`.bento-card[data-id="${CSS.escape(asset.id)}"]`);
+  if (!card) return;
+
+  const fii = kind === 'fiis';
+  const c = fii ? calcFii(asset, state.ipcaPlus, state.pvpPaperCap) : calcStock(asset);
+  const tese = c.tese || (Vertice.Valuation ? Vertice.Valuation.normalizeThesis(kind, asset) : (fii ? 'tijolo' : 'dividendos'));
+  const evalCard = c.card || { teto: c.teto, margem: c.margem, ratio: c.ratio, basisLabel: fii ? 'NTN-B' : 'Bazin' };
+  const hasValidMargem = ok(evalCard.margem);
+  const hasValidRuler = hasValidMargem && ok(evalCard.ratio);
+  const t = tone(evalCard.margem);
+
+  card.classList.toggle('is-pvp-alert', !!c.pvpAlert);
+
+  const tickerEl = card.querySelector('.bc-ticker');
+  if (tickerEl) tickerEl.textContent = asset.ticker || 'Sem nome';
+
+  const subEl = card.querySelector('.bc-sub');
+  if (subEl && Vertice.Bento.renderCardSub) {
+    const qtyTag = ok(asset.qty) && asset.qty > 0
+      ? ` <span class="bc-qty-tag">${Math.floor(asset.qty)} ${fii ? (Math.floor(asset.qty) === 1 ? 'cota' : 'cotas') : 'un.'}</span>`
+      : '';
+    subEl.innerHTML = Vertice.Bento.renderCardSub(asset, c, kind, tese, qtyTag, { esc, brl, pct, pctSmart, num });
+  }
+
+  const quoteEl = card.querySelector('.bc-quote-col .bc-val');
+  if (quoteEl) quoteEl.textContent = brl(asset.price);
+
+  const valBox = card.querySelector('.bc-valuation');
+  if (valBox && Vertice.Bento.getValuationData) {
+    const vd = Vertice.Bento.getValuationData(asset, c, kind, { esc, brl, pct, pctSmart, num });
+    valBox.classList.toggle('is-alert', !!vd.isAlert);
+    const lblEl = valBox.querySelector('.bc-hero-lbl');
+    if (lblEl) lblEl.textContent = vd.heroLabel;
+    const valEl = valBox.querySelector('.bc-hero-val');
+    if (valEl) valEl.innerHTML = vd.heroValueHtml;
+    const metaEl = valBox.querySelector('.bc-hero-meta-slot');
+    if (metaEl) metaEl.innerHTML = vd.heroMetaHtml || '';
+    const secVals = valBox.querySelectorAll('.bc-sec-val');
+    vd.secItems.forEach((it, idx) => {
+      if (secVals[idx]) secVals[idx].innerHTML = it.val;
+    });
+  }
+
+  const ratioEl = card.querySelector('.bc-ratio');
+  if (ratioEl) {
+    if (hasValidRuler) {
+      ratioEl.innerHTML = `${esc(evalCard.basisLabel)} · <span class="mono">${Math.round(evalCard.ratio * 100)}%</span> do teto`;
+    } else {
+      ratioEl.textContent = tese === 'valor' && !ok(asset.vpa) ? 'Informe o VPA' : 'Sem preço-teto';
+    }
+  }
+
+  const badgeEl = card.querySelector('.bc-foot-right .status-badge');
+  if (badgeEl) {
+    const st = Vertice.Status.classify(evalCard.margem);
+    badgeEl.className = `status-badge ${st.cls}`;
+    badgeEl.title = st.hint;
+    badgeEl.textContent = st.label;
+  }
+
+  const marginEl = card.querySelector('.bc-margin');
+  if (marginEl) {
+    marginEl.className = `bc-margin ${hasValidMargem ? t : 'is-empty'}`;
+    marginEl.textContent = hasValidMargem ? pct(evalCard.margem, 1, true) : 'sem dados';
+  }
+
+  const rulerEl = card.querySelector('.bc-ruler');
+  if (rulerEl) {
+    rulerEl.classList.toggle('is-empty-ruler', !hasValidMargem);
+
+    const trackEl = rulerEl.querySelector('.bc-ruler-track');
+    if (trackEl && hasValidMargem) {
+      const lo = Number(card.dataset.domLo);
+      const hi = Number(card.dataset.domHi);
+      const dom = ok(lo) && ok(hi) && hi > lo ? [lo, hi] : [0.73, 1.27];
+      const xPos = (v) => ((v - dom[0]) / (dom[1] - dom[0])) * 100;
+      const tX = xPos(1);
+
+      if (hasValidRuler) {
+        const raw = xPos(evalCard.ratio);
+        const p = Math.max(0, Math.min(100, raw));
+        const clip = raw !== p;
+        const l = Math.min(p, tX);
+        const w = Math.abs(tX - p);
+        if (ok(l) && ok(w) && ok(p) && ok(tX)) {
+          const gapEl = trackEl.querySelector('.r-gap');
+          const tetoEl = trackEl.querySelector('.r-teto');
+          const dotEl = trackEl.querySelector('.r-dot');
+          if (!gapEl || !tetoEl || !dotEl) {
+            trackEl.innerHTML = `<span class="r-gap ${t}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%"></span>`
+              + `<span class="r-teto" style="left:${tX.toFixed(2)}%"></span>`
+              + `<span class="r-dot ${t}${clip ? ' clip' : ''}" style="left:${p.toFixed(2)}%"></span>`;
+          } else {
+            gapEl.className = `r-gap ${t}`;
+            gapEl.style.left = `${l.toFixed(2)}%`;
+            gapEl.style.width = `${w.toFixed(2)}%`;
+            gapEl.style.display = '';
+            tetoEl.style.left = `${tX.toFixed(2)}%`;
+            dotEl.className = `r-dot ${t}${clip ? ' clip' : ''}`;
+            dotEl.style.left = `${p.toFixed(2)}%`;
+            dotEl.style.display = '';
+          }
+        }
+      } else {
+        const gapEl = trackEl.querySelector('.r-gap');
+        const dotEl = trackEl.querySelector('.r-dot');
+        if (gapEl) gapEl.style.display = 'none';
+        if (dotEl) dotEl.style.display = 'none';
+      }
+    }
+  }
+}
+
+/* Entrada de dados: atualiza o estado sem reescrever o campo nem destruir o Bento Grid enquanto a pessoa digita */
 function onEditorInput(e) {
   const input = e.target.closest('input[data-k]');
   if (!input) return;
@@ -2652,6 +2817,7 @@ function onEditorInput(e) {
   if (!a) return;
   const k = input.dataset.k;
   const isDraft = !!state.draft;
+  const isGlobal = k === 'ipcaPlus' || k === 'pvpPaperCap';
 
   if (k === 'ticker') {
     const t = input.value.replace(/\s+/g, '').toUpperCase().slice(0, 10);
@@ -2665,11 +2831,13 @@ function onEditorInput(e) {
     const empty = rawTrim === '';
     const typingMinus = rawTrim === '-' && input.dataset.allowNegative === 'true';
     const valid = !empty && f.valid(v);
-    const canBeEmpty = k !== 'ipcaPlus' && (isDraft || f.optional);
+    const canBeEmpty = !isGlobal && (isDraft || f.optional);
     if (valid) {
       pendingField = null;
       showFieldError(input, k, '');
-      if (k === 'ipcaPlus') state.ipcaPlus = v; else a[k] = v;
+      if (k === 'ipcaPlus') state.ipcaPlus = v;
+      else if (k === 'pvpPaperCap') state.pvpPaperCap = v;
+      else a[k] = v;
     } else if (empty && canBeEmpty) {
       pendingField = null;
       showFieldError(input, k, '');
@@ -2679,16 +2847,26 @@ function onEditorInput(e) {
       showFieldError(input, k, typingMinus ? '' : (empty ? 'Campo obrigatório' : (Number.isNaN(v) ? 'Use só números, ex.: 12,50' : f.err)));
       // Apagar dígito a dígito grava valores intermediários (14,02 → 14 → 1); o salvo volta ao valor de antes da edição
       if (empty && focusBase && focusBase.id === a.id && focusBase.k === k && fieldValue(a, k) !== focusBase.v) {
-        if (k === 'ipcaPlus') state.ipcaPlus = focusBase.v; else a[k] = focusBase.v;
+        if (k === 'ipcaPlus') state.ipcaPlus = focusBase.v;
+        else if (k === 'pvpPaperCap') state.pvpPaperCap = focusBase.v;
+        else a[k] = focusBase.v;
         saveSoon();
-        refreshListOnly();
+        editorDirty = true;
+        if (!isDraft) updateActiveCardDOM(a, state.activeKind);
       }
       updateOutputs();
       return;
     }
   }
   updateOutputs();
-  if (!isDraft || k === 'ipcaPlus') { saveSoon(); refreshListOnly(); if (!isDraft) flashSaved(); }
+  if (!isDraft || isGlobal) {
+    saveSoon();
+    editorDirty = true;
+    if (!isDraft) {
+      updateActiveCardDOM(a, state.activeKind);
+      flashSaved();
+    }
+  }
 }
 
 let savedTimer;
@@ -2718,16 +2896,21 @@ function onEditorBlur(e) {
   const a = current();
   if (!a) return;
   const k = input.dataset.k;
+  const isGlobal = k === 'ipcaPlus' || k === 'pvpPaperCap';
   focusBase = null;
   if (k === 'ticker') {
     input.value = a.ticker;
     if (!state.draft) renderEditorHeadLabel();
-    return;
+  } else {
+    const v = fieldValue(a, k);
+    input.value = fmtInput(k, v);
+    showFieldError(input, k, '');
+    if (isPending(a, k)) { pendingField = null; updateOutputs(); }
   }
-  const v = fieldValue(a, k);
-  input.value = fmtInput(k, v);
-  showFieldError(input, k, '');
-  if (isPending(a, k)) { pendingField = null; updateOutputs(); }
+  if (editorDirty && (!state.draft || isGlobal)) {
+    editorDirty = false;
+    refreshListOnly();
+  }
 }
 function renderEditorHeadLabel() {
   const del = document.querySelector('#editor [data-act="delete"]');
@@ -2924,7 +3107,7 @@ function exportCsv(kind) {
 }
 
 function resetToSheet() {
-  const prev = { stocks: state.stocks, fiis: state.fiis, ipcaPlus: state.ipcaPlus };
+  const prev = { stocks: state.stocks, fiis: state.fiis, ipcaPlus: state.ipcaPlus, pvpPaperCap: state.pvpPaperCap };
   loadDefaults();
   state.draft = null;
   state.sel = { acoes: null, fiis: null };
@@ -2962,7 +3145,7 @@ function bind() {
   const backupHooks = {
     flushSave: () => { clearTimeout(saveTimer); save(); },
     getSnapshot: () => ({
-      stocks: state.stocks, fiis: state.fiis, ipcaPlus: state.ipcaPlus,
+      stocks: state.stocks, fiis: state.fiis, ipcaPlus: state.ipcaPlus, pvpPaperCap: state.pvpPaperCap,
       sort: state.sort, onlyBelow: state.onlyBelow, aporte: state.aporte,
       carteira: state.carteira.map((c) => ({
         ...c,

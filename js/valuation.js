@@ -4,7 +4,7 @@
    - Motor complementar de Valuation:
        * Modelo de Gordon (DDM) com parâmetros conservadores (ke=10%, g=4%)
        * Múltiplos Históricos & PEG Ratio (P/L frente ao crescimento)
-       * P/VP Alvo para FIIs de Papel (teto duro em 1.05x)
+       * P/VP Alvo para FIIs de Papel (teto dinâmico recebido via parâmetro)
    - Tratamento estrito contra NaN, divisão por zero e números negativos
    ========================================================================= */
 (function (global) {
@@ -15,7 +15,50 @@
 
   const DEFAULT_GORDON_KE = 10; // Taxa de desconto conservadora (% a.a.)
   const DEFAULT_GORDON_G = 4;   // Taxa de crescimento perpétuo conservadora (% a.a.)
-  const PVP_PAPER_CAP = 1.05;   // Teto duro de P/VP para FIIs de Papel
+
+  /**
+   * Ícones vetoriais oficiais da biblioteca Lucide (stroke-width 2, 24x24).
+   * Substituem integralmente emojis e símbolos de texto para consistência visual.
+   */
+  const LUCIDE_PATHS = {
+    building:
+      '<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>' +
+      '<path d="M9 22v-4h6v4"/>' +
+      '<path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/>' +
+      '<path d="M12 10h.01"/><path d="M12 14h.01"/>' +
+      '<path d="M16 10h.01"/><path d="M16 14h.01"/>' +
+      '<path d="M8 10h.01"/><path d="M8 14h.01"/>',
+    'file-text':
+      '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>' +
+      '<path d="M14 2v4a2 2 0 0 0 2 2h4"/>' +
+      '<path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    'pie-chart':
+      '<path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/>' +
+      '<path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>',
+    briefcase:
+      '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' +
+      '<rect width="20" height="14" x="2" y="6" rx="2"/>',
+    scale:
+      '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>' +
+      '<path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>' +
+      '<path d="M7 21h10"/><path d="M12 3v18"/>' +
+      '<path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    'trending-up':
+      '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>' +
+      '<polyline points="16 7 22 7 22 13"/>',
+    'alert-triangle':
+      '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>' +
+      '<path d="M12 9v4"/><path d="M12 17h.01"/>',
+    check:
+      '<path d="M20 6 9 17l-5-5"/>'
+  };
+
+  /** Renderiza um ícone Lucide padronizado como SVG inline. */
+  function renderIcon(name, size = 16, extraClass = '') {
+    const body = LUCIDE_PATHS[name] || LUCIDE_PATHS.briefcase;
+    const cls = extraClass ? `lucide lucide-${name} ${extraClass}` : `lucide lucide-${name}`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${body}</svg>`;
+  }
 
   /** Definições oficiais de Teses para Ações e FIIs. */
   const THESES = {
@@ -23,21 +66,21 @@
       {
         key: 'dividendos',
         label: 'Dividendos',
-        icon: '✦',
+        icon: 'briefcase',
         shortDesc: 'Foco em Renda · Bancos, Saneamento',
         heroHint: 'Destaca Bazin'
       },
       {
         key: 'valor',
         label: 'Valor',
-        icon: '◆',
+        icon: 'scale',
         shortDesc: 'Cíclicas e Commodities · Vale, Klabin',
         heroHint: 'Destaca Graham'
       },
       {
         key: 'crescimento',
         label: 'Crescimento',
-        icon: '↗',
+        icon: 'trending-up',
         shortDesc: 'Tech / Varejo · Weg, Big Techs',
         heroHint: 'Destaca Gordon & PEG'
       }
@@ -46,21 +89,21 @@
       {
         key: 'papel',
         label: 'Papel',
-        icon: '◈',
-        shortDesc: 'Fundo de Recebíveis / CRI · P/VP ≤ 1,05',
+        icon: 'file-text',
+        shortDesc: 'Fundo de Recebíveis / CRI · P/VP Alvo dinâmico',
         heroHint: 'Destaca P/VP'
       },
       {
         key: 'tijolo',
         label: 'Tijolo',
-        icon: '🏢',
+        icon: 'building',
         shortDesc: 'Galpões, Shoppings, Lajes',
         heroHint: 'Destaca Preço-teto'
       },
       {
         key: 'fof',
         label: 'FOF',
-        icon: '❖',
+        icon: 'pie-chart',
         shortDesc: 'Fundo de Fundos · Duplo desconto',
         heroHint: 'Destaca Teto & P/VP'
       }
@@ -181,17 +224,19 @@
 
   /**
    * P/VP Alvo para FIIs de Papel:
-   *   Teto duro em 1.05x
+   *   Teto dinâmico recebido via parâmetro `pvpCap` (ex.: state.pvpPaperCap)
    *   VP = Cotação / P/VP
-   *   Preço-teto P/VP = VP × 1.05
+   *   Preço-teto P/VP = VP × pvpCap
    */
-  function calcPaperPvp(price, pvp, cap = PVP_PAPER_CAP) {
+  function calcPaperPvp(price, pvp, pvpCap = 1.05) {
+    const validCap = ok(pvpCap) && pvpCap > 0;
+    const cap = validCap ? pvpCap : NaN;
     const validPvp = ok(pvp) && pvp > 0;
     const validPrice = ok(price) && price > 0;
     const vp = validPrice && validPvp ? price / pvp : NaN;
-    const pvpTeto = ok(vp) && cap > 0 ? vp * cap : NaN;
-    const pvpMargem = validPvp && cap > 0 ? ((cap - pvp) / pvp) * 100 : NaN;
-    const overCap = validPvp && pvp > cap;
+    const pvpTeto = ok(vp) && validCap ? vp * cap : NaN;
+    const pvpMargem = validPvp && validCap ? ((cap - pvp) / pvp) * 100 : NaN;
+    const overCap = validPvp && validCap && pvp > cap;
     return { cap, vp, pvpTeto, pvpMargem, overCap };
   }
 
@@ -261,24 +306,25 @@
   }
 
   /**
-   * Enriquece o resultado de calcFii(f) com Tese e P/VP Alvo (teto 1.05x para Papel)
+   * Enriquece o resultado de calcFii(f) com Tese e P/VP Alvo dinâmico para Papel
    * sem alterar os campos originais (taxa, teto, margem, dy, vp, ratio).
    */
-  function enrichFii(f, base) {
+  function enrichFii(f, base, pvpCap = 1.05) {
     const tese = normalizeThesis('fiis', f);
     const teseMeta = getThesisMeta('fiis', tese);
-    const pvpInfo = calcPaperPvp(f.price, f.pvp, PVP_PAPER_CAP);
+    const pvpInfo = calcPaperPvp(f.price, f.pvp, pvpCap);
     const pvpAlert = tese === 'papel' && pvpInfo.overCap;
     const ratioOf = (fair) => (ok(fair) && fair > 0 && ok(f.price) && f.price > 0 ? f.price / fair : NaN);
 
     let card = { teto: base.teto, margem: base.margem, ratio: base.ratio, basisLabel: 'NTN-B' };
     if (tese === 'papel') {
-      // Para FII de Papel, respeita o teto mais conservador entre NTN-B e P/VP 1,05x
+      // Para FII de Papel, respeita o teto mais conservador entre NTN-B e o limite dinâmico de P/VP
       let effTeto = base.teto;
       let basisLabel = 'NTN-B';
       if (ok(pvpInfo.pvpTeto) && (!ok(base.teto) || pvpInfo.pvpTeto < base.teto)) {
         effTeto = pvpInfo.pvpTeto;
-        basisLabel = 'P/VP 1,05x';
+        const capTxt = ok(pvpInfo.cap) ? pvpInfo.cap.toFixed(2).replace('.', ',') : '—';
+        basisLabel = `P/VP ${capTxt}x`;
       }
       const effMargem = ok(effTeto) && ok(f.price) && f.price > 0
         ? ((effTeto - f.price) / f.price) * 100
@@ -302,14 +348,14 @@
   /** Renderiza a badge glassmórfica translúcida da Tese para o canto superior direito do card. */
   function renderThesisBadge(kind, teseOrAsset) {
     const meta = getThesisMeta(kind, teseOrAsset);
-    return `<span class="thesis-badge thesis-badge--${meta.key}" title="${meta.shortDesc} · ${meta.heroHint}"><span class="tb-ico" aria-hidden="true">${meta.icon}</span><span class="tb-txt">${meta.label}</span></span>`;
+    return `<span class="thesis-badge thesis-badge--${meta.key}" title="${meta.shortDesc} · ${meta.heroHint}"><span class="tb-ico" aria-hidden="true">${renderIcon(meta.icon, 16)}</span><span class="tb-txt">${meta.label}</span></span>`;
   }
 
   Vertice.Valuation = {
     DEFAULT_GORDON_KE,
     DEFAULT_GORDON_G,
-    PVP_PAPER_CAP,
     THESES,
+    renderIcon,
     listTheses,
     normalizeThesis,
     getThesisMeta,
